@@ -1,0 +1,65 @@
+@use 'src/styles/abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.pager {
+  @include flex(row, wrap, space-between, center);
+  gap: $space-sm $space-lg;
+  margin-top: $space-lg;
+}
+
+.pager__info {
+  margin: 0;
+  color: $color-label;
+}
+
+.pager__nav {
+  @include flex(row, wrap, flex-start, center);
+  gap: $space-tight;
+}
+
+.pager__button {
+  display: grid;
+  place-items: center;
+  min-width: $pager-size;
+  height: $pager-size;
+  padding: 0 $space-sm;
+  border: 0;
+  border-radius: $radius-pill;
+  background: $color-card;
+  color: $color-ink;
+  font: inherit;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: $color-blue-soft;
+    color: $color-link;
+  }
+
+  &[aria-current='page'] {
+    background: $color-blue;
+    color: $color-white;
+  }
+
+  &:disabled {
+    color: $color-subtle;
+    cursor: default;
+  }
+}
+
+.pager__button--step {
+  padding: 0;
+}
+
+.pager__icon {
+  width: $icon-size-medium;
+  height: $icon-size-medium;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: $icon-stroke-width;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

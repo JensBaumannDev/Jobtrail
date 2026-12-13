@@ -5,9 +5,9 @@
 }
 
 .pdf-options {
-  @include surface-card;
   display: grid;
   gap: $space-lg;
+  padding: $area-card-padding;
 }
 
 .pdf-options__toggle {
@@ -16,9 +16,9 @@
   gap: $space-sm;
   width: 100%;
   padding: $space-sm $space-md;
-  border: 1px solid $color-field-line;
-  border-radius: $radius-button;
-  background: $color-field;
+  border: 1px solid $color-button-line;
+  border-radius: $radius-field;
+  background: $color-card;
   color: $color-ink;
   font: inherit;
   text-align: left;
@@ -26,7 +26,7 @@
   transition: border-color $duration-fast;
 
   &:hover {
-    border-color: $color-field-line-hover;
+    border-color: $color-blue;
   }
 }
 
@@ -68,40 +68,9 @@
   gap: $space-lg;
 }
 
-.pdf-options__field {
-  display: grid;
-  gap: $space-xs;
-  min-width: 0;
-}
-
-.pdf-options__label {
-  color: $color-label;
-  font-weight: $font-weight-semibold;
-}
-
-.pdf-options__input {
-  width: 100%;
-  min-height: $field-height;
-  padding: 0 $space-sm;
-  border: 1px solid $color-field-line;
-  border-radius: $radius-button;
-  background: $color-field;
-  color: $color-ink;
-  font: inherit;
-  transition: border-color $duration-fast;
-
-  &:hover {
-    border-color: $color-field-line-hover;
-  }
-}
-
-.pdf-options__select {
-  @include styled-select-field($space-sm);
-}
-
 .pdf-options__group {
   display: grid;
-  gap: $space-sm;
+  gap: $space-2xs;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -109,32 +78,21 @@
 }
 
 .pdf-options__legend {
-  margin-bottom: $space-sm;
+  margin-bottom: $space-xs;
   padding: 0;
   color: $color-ink;
   font-weight: $font-weight-bold;
 }
 
-.pdf-options__check {
-  @include flex(row, nowrap, flex-start, center);
-  gap: $space-sm;
-  color: $color-text;
-  cursor: pointer;
-}
-
-.pdf-options__checkbox {
-  flex: none;
-  width: $icon-size-medium;
-  height: $icon-size-medium;
-  margin: 0;
-  accent-color: $color-blue;
-  cursor: pointer;
-}
-
 .pdf-options__actions {
   display: grid;
   gap: $space-sm;
-  justify-items: start;
+  padding-top: $space-lg;
+  border-top: 1px solid $color-line-soft;
+}
+
+.pdf-options__download {
+  width: 100%;
 }
 
 .pdf-options__count,
@@ -151,6 +109,18 @@
 
   .pdf-options__settings--collapsed {
     display: none;
+  }
+}
+
+@include narrow {
+  .pdf-options {
+    padding: $space-lg $space-md;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdf-options__toggle-icon {
+    transition: none;
   }
 }
 /* #endregion */

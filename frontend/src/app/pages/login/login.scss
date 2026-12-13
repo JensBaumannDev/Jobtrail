@@ -5,14 +5,57 @@
 }
 
 .login {
-  @include flex(column, nowrap, flex-start, stretch);
+  display: grid;
+  align-items: center;
+  min-height: calc(100dvh - #{$nav-height});
+  padding: $surface-padding $page-inline;
+  background: $color-head-gradient;
+}
+
+.login__inner {
+  display: grid;
+  justify-items: center;
+  gap: $login-gap;
+  width: 100%;
+  max-width: $login-width;
+  margin-inline: auto;
+}
+
+.login__intro {
+  display: grid;
+  justify-items: center;
   gap: $space-md;
-  max-width: $content-width;
+  text-align: center;
+}
+
+.login__logo {
+  width: $logo-size-large;
+  height: $logo-size-large;
+}
+
+.login__title {
+  @include heading-page;
+  margin: 0;
+  color: $color-ink;
+}
+
+.login__title-second {
+  @include heading-second-line;
+  display: block;
+}
+
+.login__lead {
+  max-width: $page-hero-lead-width;
+  margin: 0;
+  color: $color-text;
+  font-size: $font-size-lead;
 }
 
 .login__notice,
 .login__error {
+  margin: 0;
   font-weight: $font-weight-semibold;
+  text-align: center;
 }
 
 .login__notice {
@@ -23,72 +66,56 @@
   color: $color-error;
 }
 
-.login__grid {
+.login__cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-md;
+  gap: $surface-gap;
+  width: 100%;
 }
 
 .login__card {
-  @include surface-card;
   @include flex(column, nowrap, flex-start, stretch);
-  gap: $space-lg;
+  gap: $space-md;
+  padding: $space-xl;
 }
 
 .login__card-title {
+  margin: 0;
   color: $color-ink;
-  font-size: $font-size-title;
+  font-size: $font-size-form-title;
 }
 
 .login__form {
   @include flex(column, nowrap, flex-start, stretch);
-  gap: $space-lg;
-}
-
-.login__field {
-  @include flex(column, nowrap, flex-start, stretch);
-  gap: $space-xs;
-}
-
-.login__label {
-  color: $color-label;
-  font-weight: $font-weight-semibold;
-}
-
-.login__input {
-  height: $field-height;
-  padding-inline: $space-sm;
-  border: 1px solid $color-field-line;
-  border-radius: $radius-button;
-  background: $color-field;
-  color: $color-ink;
-  transition: border-color $duration-fast $ease;
-
-  &:hover {
-    border-color: $color-field-line-hover;
-  }
-
-  &[aria-invalid='true'] {
-    border-color: $color-error;
-  }
-}
-
-.login__field-error {
-  color: $color-error;
+  flex: 1;
+  gap: $space-md;
 }
 
 .login__text {
+  margin: 0;
   color: $color-text;
 }
 
-.login__guest-actions {
+.login__actions {
+  display: grid;
   margin-top: auto;
 }
 
 /* #region RESPONSIVE */
-@include below-tablet {
-  .login__grid {
+@include medium {
+  .login__cards {
     grid-template-columns: minmax(0, 1fr);
+    max-width: $login-cards-width;
+  }
+
+  .login__card {
+    padding: $space-lg;
+  }
+}
+
+@media (max-width: #{$breakpoint-tiny}) {
+  .login__title {
+    font-size: $font-size-page-narrow;
   }
 }
 /* #endregion */

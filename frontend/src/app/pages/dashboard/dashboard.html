@@ -1,0 +1,145 @@
+<app-page-hero
+  area="dashboard"
+  [title]="'dashboard.title' | translate"
+  [subtitle]="todayLabel()"
+  [lead]="
+    loadState() === 'ready'
+      ? (upcomingKey() | translate: { count: summary().upcoming }) +
+        ' ' +
+        (followUpKey() | translate: { count: summary().followUpDue })
+      : ''
+  "
+>
+  <a class="button button--primary" routerLink="/applications" [queryParams]="{ add: 1 }">
+    {{ 'applications.add' | translate }}
+  </a>
+  <a class="button button--secondary" routerLink="/watchlist" [queryParams]="{ add: 1 }">
+    {{ 'watchForm.createTitle' | translate }}
+  </a>
+</app-page-hero>
+
+@switch (loadState()) {
+  @case ('loading') {
+    <div class="surface">
+      <p class="surface__inner surface__message" role="status">
+        {{ 'common.loading' | translate }}
+      </p>
+    </div>
+  }
+  @case ('error') {
+    <div class="surface">
+      <p class="surface__inner surface__message surface__message--error" role="alert">
+        {{ 'common.loadError' | translate }}
+      </p>
+    </div>
+  }
+  @default {
+    <section class="surface" aria-labelledby="dashboard-upcoming-title">
+      <div class="surface__inner">
+        <h2 class="surface__title" id="dashboard-upcoming-title">
+          {{ 'dashboard.upcomingTitle' | translate }}
+        </h2>
+        @if (upcoming().length) {
+          <ul class="dashboard__upcoming">
+            @for (card of upcoming(); track card.application.id) {
+              <li class="dashboard__upcoming-item">
+                <a class="card dashboard__card" routerLink="/applications">
+                  <span class="dashboard__date" [class.dashboard__date--due]="card.due">
+                    {{ card.timingKey | translate: { date: card.date } }}
+                  </span>
+                  <h3 class="dashboard__card-title">{{ card.application.company }}</h3>
+                  <p class="dashboard__card-text">
+                    {{ card.application.next_step || ('dashboard.followUpText' | translate) }}
+                  </p>
+                  <app-status-pill [status]="card.application.status" [plain]="true" />
+                </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="surface__message">{{ 'dashboard.nothingUpcoming' | translate }}</p>
+        }
+      </div>
+    </section>
+
+    <div class="dashboard__pair">
+      <section class="dashboard__tile" aria-labelledby="dashboard-overview-title">
+        <div class="dashboard__tile-inner">
+          <h2 class="dashboard__tile-title" id="dashboard-overview-title">
+            {{ 'dashboard.overviewTitle' | translate }}
+          </h2>
+          <p class="dashboard__tile-text">{{ 'dashboard.overviewText' | translate }}</p>
+          <app-application-summary class="dashboard__tile-fill" [summary]="summary()" />
+        </div>
+      </section>
+      <section
+        class="dashboard__tile dashboard__tile--blue"
+        aria-labelledby="dashboard-distribution-title"
+      >
+        <div class="dashboard__tile-inner">
+          <h2 class="dashboard__tile-title" id="dashboard-distribution-title">
+            {{ 'distribution.title' | translate }}
+          </h2>
+          <p class="dashboard__tile-text">
+            {{
+              'distribution.total' | translate: { total: applications().length, sent: sentCount() }
+            }}
+          </p>
+          <app-status-distribution class="dashboard__tile-fill" [applications]="applications()" />
+        </div>
+      </section>
+    </div>
+
+    <section class="surface" aria-labelledby="dashboard-areas-title">
+      <div class="surface__inner">
+        <h2 class="surface__title" id="dashboard-areas-title">
+          {{ 'dashboard.areasTitle' | translate }}
+        </h2>
+        <ul class="dashboard__areas">
+          <li class="dashboard__area-item">
+            <a class="card dashboard__area" routerLink="/applications">
+              <app-area-icon area="applications" size="small" />
+              <h3 class="dashboard__area-title">{{ 'nav.applications' | translate }}</h3>
+              <p class="dashboard__area-text">{{ 'dashboard.applicationsText' | translate }}</p>
+              <strong class="dashboard__area-count">
+                {{
+                  countKey('dashboard.applicationsCount', applications().length)
+                    | translate: { count: applications().length }
+                }}
+              </strong>
+              <span class="dashboard__more">{{ 'dashboard.toList' | translate }}</span>
+            </a>
+          </li>
+          <li class="dashboard__area-item">
+            <a class="card dashboard__area" routerLink="/watchlist">
+              <app-area-icon area="watchlist" size="small" />
+              <h3 class="dashboard__area-title">{{ 'nav.watchlist' | translate }}</h3>
+              <p class="dashboard__area-text">{{ 'dashboard.watchlistText' | translate }}</p>
+              <strong class="dashboard__area-count">
+                {{
+                  countKey('dashboard.watchlistCount', watchItems().length)
+                    | translate: { count: watchItems().length, planned: plannedCount() }
+                }}
+              </strong>
+              <span class="dashboard__more">{{ 'dashboard.toWatchlist' | translate }}</span>
+            </a>
+          </li>
+          <li class="dashboard__area-item">
+            <a class="card dashboard__area" routerLink="/pdf">
+              <app-area-icon area="pdf" size="small" />
+              <h3 class="dashboard__area-title">{{ 'nav.pdf' | translate }}</h3>
+              <p class="dashboard__area-text">{{ 'dashboard.pdfText' | translate }}</p>
+              <strong class="dashboard__area-count">
+                {{
+                  countKey('dashboard.pdfCount', applications().length)
+                    | translate: { count: applications().length }
+                }}
+              </strong>
+              <span class="dashboard__more">{{ 'dashboard.toPdf' | translate }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  }
+}

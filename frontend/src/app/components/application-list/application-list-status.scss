@@ -3,13 +3,16 @@
 
 $chevron-space: calc(#{$space-sm} + #{$icon-size-small} + #{$space-xs});
 $dot-space: calc(#{$space-sm} + #{$status-dot-size} + #{$space-xs});
+$chevron-space-plain: calc(#{$icon-size-small} + #{$space-xs});
+$dot-space-plain: calc(#{$status-dot-size} + #{$space-xs});
 
 .application-list__status {
+  @include flex(row, nowrap, flex-start, center);
   position: relative;
   justify-self: start;
   width: 100%;
-  max-width: $status-select-width;
-  border-radius: $radius-small;
+  max-width: $entry-status-width;
+  border-radius: $radius-pill;
   color: $color-ink;
 
   &:has(:focus-visible) {
@@ -34,6 +37,7 @@ $dot-space: calc(#{$space-sm} + #{$status-dot-size} + #{$space-xs});
   overflow-clip-margin: content-box;
   white-space: nowrap;
   text-overflow: ellipsis;
+  min-height: $status-pill-height;
   padding: $space-tight $chevron-space $space-tight $dot-space;
   border: 0;
   border-radius: inherit;
@@ -41,7 +45,7 @@ $dot-space: calc(#{$space-sm} + #{$status-dot-size} + #{$space-xs});
   color: inherit;
   font: inherit;
   font-weight: $font-weight-semibold;
-  line-height: 1.3;
+  line-height: $line-height-tight;
   cursor: pointer;
 
   @include styled-select-picker;
@@ -81,3 +85,32 @@ $dot-space: calc(#{$space-sm} + #{$status-dot-size} + #{$space-xs});
     --status-dot-color: #{$color};
   }
 }
+
+/* #region RESPONSIVE */
+@include narrow {
+  .application-list__status {
+    align-items: flex-start;
+    background: none;
+    line-height: $line-height-tight;
+  }
+
+  .application-list__status-dot,
+  .application-list__status-chevron {
+    top: $half-line;
+  }
+
+  .application-list__status-dot {
+    left: 0;
+  }
+
+  .application-list__status-chevron {
+    right: 0;
+  }
+
+  .application-list__status-select {
+    min-height: 0;
+    padding: 0 $chevron-space-plain 0 $dot-space-plain;
+    white-space: normal;
+  }
+}
+/* #endregion */

@@ -1,28 +1,45 @@
 @let current = application();
 
-@if (hasFacts()) {
-  <dl class="application-details__facts">
+<section class="entry__section">
+  <div class="entry__section-head">
+    <h4 class="entry__section-title">{{ 'details.title' | translate }}</h4>
+  </div>
+  <dl class="entry__facts">
+    <div class="entry__fact">
+      <dt class="entry__term">{{ 'details.website' | translate }}</dt>
+      <dd class="entry__value">
+        @if (websiteUrl(); as url) {
+          <a class="entry__link" [href]="url" target="_blank" rel="noopener noreferrer">
+            {{ websiteHost()
+            }}<span class="visually-hidden"> ({{ 'common.opensInNewTab' | translate }})</span>
+          </a>
+        } @else {
+          <button class="text-button" type="button" (click)="requestEdit()">
+            {{ 'list.websiteMissingFor' | translate: { company: current.company } }}
+          </button>
+        }
+      </dd>
+    </div>
+    <div class="entry__fact">
+      <dt class="entry__term">{{ 'details.appliedOn' | translate }}</dt>
+      <dd class="entry__value">{{ appliedOn() || ('list.notApplied' | translate) }}</dd>
+    </div>
+    <div class="entry__fact">
+      <dt class="entry__term">{{ 'details.contact' | translate }}</dt>
+      <dd class="entry__value">{{ current.contact || ('details.open' | translate) }}</dd>
+    </div>
+    <div class="entry__fact">
+      <dt class="entry__term">{{ 'details.salary' | translate }}</dt>
+      <dd class="entry__value">{{ current.salary_expectation || ('details.open' | translate) }}</dd>
+    </div>
     @if (current.job_ad_url) {
-      <div class="application-details__fact">
-        <dt class="application-details__term">{{ 'details.jobAd' | translate }}</dt>
-        <dd class="application-details__value">
+      <div class="entry__fact">
+        <dt class="entry__term">{{ 'details.jobAd' | translate }}</dt>
+        <dd class="entry__value">
           @if (jobAdUrl(); as url) {
-            <a class="application-details__link" [href]="url" target="_blank" rel="noopener noreferrer">
-              {{ jobAdHost() }}
-              <svg
-                class="application-details__icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-              <span class="visually-hidden">({{ 'common.opensInNewTab' | translate }})</span>
+            <a class="entry__link" [href]="url" target="_blank" rel="noopener noreferrer">
+              {{ jobAdHost()
+              }}<span class="visually-hidden"> ({{ 'common.opensInNewTab' | translate }})</span>
             </a>
           } @else {
             {{ current.job_ad_url }}
@@ -30,40 +47,13 @@
         </dd>
       </div>
     }
-    @if (current.contact) {
-      <div class="application-details__fact">
-        <dt class="application-details__term">{{ 'details.contact' | translate }}</dt>
-        <dd class="application-details__value">{{ current.contact }}</dd>
-      </div>
-    }
-    @if (current.salary_expectation) {
-      <div class="application-details__fact">
-        <dt class="application-details__term">{{ 'details.salary' | translate }}</dt>
-        <dd class="application-details__value">{{ current.salary_expectation }}</dd>
-      </div>
-    }
-    @if (appliedOn()) {
-      <div class="application-details__fact">
-        <dt class="application-details__term">{{ 'details.appliedOn' | translate }}</dt>
-        <dd class="application-details__value">{{ appliedOn() }}</dd>
-      </div>
-    }
     @if (respondedOn()) {
-      <div class="application-details__fact">
-        <dt class="application-details__term">{{ 'details.respondedOn' | translate }}</dt>
-        <dd class="application-details__value">{{ respondedOn() }}</dd>
+      <div class="entry__fact">
+        <dt class="entry__term">{{ 'details.respondedOn' | translate }}</dt>
+        <dd class="entry__value">{{ respondedOn() }}</dd>
       </div>
     }
   </dl>
-}
+</section>
 
-@if (isMissingDetails()) {
-  <p class="application-details__empty">
-    {{ 'details.empty' | translate }}
-    <button class="application-details__text-button" type="button" (click)="requestEdit()">
-      {{ 'details.addNow' | translate }}
-    </button>
-  </p>
-}
-
-<app-note-list [application]="current" />
+<app-note-list class="entry__section" [application]="current" />

@@ -1,151 +1,177 @@
 <form
-  class="watchlist-form"
+  class="form-panel"
+  [class.form-panel--inline]="isEditing()"
   [formGroup]="form"
-  (ngSubmit)="submit()"
+  [attr.aria-labelledby]="idPrefix + '-title'"
+  [attr.aria-busy]="isSaving()"
   novalidate
-  aria-labelledby="watch-form-title"
+  (ngSubmit)="submit()"
 >
-  <h2 class="watchlist-form__title" id="watch-form-title">
-    {{ (isEditing() ? 'watchForm.editTitle' : 'watchForm.createTitle') | translate }}
-  </h2>
-
-  <div class="watchlist-form__field">
-    <label class="watchlist-form__label" for="watch-company">{{ 'watchForm.company' | translate }}</label>
-    <input
-      class="watchlist-form__input"
-      id="watch-company"
-      formControlName="company"
-      autocomplete="off"
-      maxlength="120"
-      required
-      [attr.aria-invalid]="showError('company')"
-      [attr.aria-describedby]="showError('company') ? 'watch-company-error' : null"
-    />
-    @if (showError('company')) {
-      <p class="watchlist-form__error" id="watch-company-error">
-        {{ (serverErrorKey('company') || errorKey('company')) | translate }}
-      </p>
-    }
-  </div>
-
-  <div class="watchlist-form__field">
-    <label class="watchlist-form__label" for="watch-website">{{ 'watchForm.website' | translate }}</label>
-    <input
-      class="watchlist-form__input"
-      id="watch-website"
-      formControlName="website"
-      type="text"
-      inputmode="url"
-      autocomplete="off"
-      maxlength="500"
-      required
-      [placeholder]="'watchForm.websitePlaceholder' | translate"
-      [attr.aria-invalid]="showError('website')"
-      [attr.aria-describedby]="showError('website') ? 'watch-website-error' : null"
-    />
-    @if (showError('website')) {
-      <p class="watchlist-form__error" id="watch-website-error">
-        {{ (serverErrorKey('website') || errorKey('website')) | translate }}
-      </p>
-    }
-  </div>
-
-  <div class="watchlist-form__field">
-    <label class="watchlist-form__label" for="watch-careersUrl">
-      {{ 'watchForm.careersUrl' | translate }}
-      <span class="watchlist-form__optional">{{ 'watchForm.optional' | translate }}</span>
-    </label>
-    <input
-      class="watchlist-form__input"
-      id="watch-careersUrl"
-      formControlName="careersUrl"
-      type="text"
-      inputmode="url"
-      autocomplete="off"
-      maxlength="500"
-      [placeholder]="'watchForm.careersUrlPlaceholder' | translate"
-      [attr.aria-invalid]="showError('careersUrl')"
-      [attr.aria-describedby]="showError('careersUrl') ? 'watch-careersUrl-error' : null"
-    />
-    @if (showError('careersUrl')) {
-      <p class="watchlist-form__error" id="watch-careersUrl-error">
-        {{ (serverErrorKey('careersUrl') || errorKey('careersUrl')) | translate }}
-      </p>
-    }
-  </div>
-
-  <div class="watchlist-form__field">
-    <label class="watchlist-form__label" for="watch-location">{{ 'watchForm.location' | translate }}</label>
-    <input
-      class="watchlist-form__input"
-      id="watch-location"
-      formControlName="location"
-      autocomplete="off"
-      maxlength="120"
-      [placeholder]="'watchForm.locationPlaceholder' | translate"
-      [attr.aria-invalid]="showError('location')"
-      [attr.aria-describedby]="showError('location') ? 'watch-location-error' : null"
-    />
-    @if (showError('location')) {
-      <p class="watchlist-form__error" id="watch-location-error">
-        {{ (serverErrorKey('location') || errorKey('location')) | translate }}
-      </p>
-    }
-  </div>
-
-  <div class="watchlist-form__field">
-    <label class="watchlist-form__label" for="watch-plan">{{ 'watchForm.plan' | translate }}</label>
-    <select
-      class="watchlist-form__input watchlist-form__select"
-      id="watch-plan"
-      formControlName="plan"
-      [attr.aria-invalid]="showError('plan')"
-      [attr.aria-describedby]="showError('plan') ? 'watch-plan-error' : null"
-    >
-      @for (plan of plans; track plan) {
-        <option [value]="plan">{{ 'plan.' + plan | translate }}</option>
+  <div class="form-panel__head">
+    <h3 class="form-panel__title" [id]="idPrefix + '-title'">
+      @if (item(); as current) {
+        {{ 'watchForm.editTitle' | translate: { company: current.company } }}
+      } @else {
+        {{ 'watchForm.createTitle' | translate }}
       }
-    </select>
-    @if (showError('plan')) {
-      <p class="watchlist-form__error" id="watch-plan-error">
-        {{ (serverErrorKey('plan') || errorKey('plan')) | translate }}
-      </p>
-    }
-  </div>
-
-  <div class="watchlist-form__field">
-    <label class="watchlist-form__label" for="watch-note">{{ 'watchForm.note' | translate }}</label>
-    <textarea
-      class="watchlist-form__input watchlist-form__textarea"
-      id="watch-note"
-      formControlName="note"
-      rows="4"
-      maxlength="5000"
-      [placeholder]="'watchForm.notePlaceholder' | translate"
-      [attr.aria-invalid]="showError('note')"
-      [attr.aria-describedby]="showError('note') ? 'watch-note-error' : null"
-    ></textarea>
-    @if (showError('note')) {
-      <p class="watchlist-form__error" id="watch-note-error">
-        {{ (serverErrorKey('note') || errorKey('note')) | translate }}
-      </p>
-    }
-  </div>
-
-  <div class="watchlist-form__actions">
-    <button class="button button--primary" type="submit" [disabled]="isSaving()">
-      {{ (isEditing() ? 'watchForm.saveChanges' : 'watchForm.create') | translate }}
+    </h3>
+    <button
+      class="form-panel__close"
+      type="button"
+      [attr.aria-label]="'applicationForm.close' | translate"
+      (click)="cancel()"
+    >
+      <svg class="text-button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
     </button>
-    @if (isEditing()) {
-      <button class="button button--secondary" type="button" (click)="cancel()">
-        {{ 'common.cancel' | translate }}
-      </button>
-    }
   </div>
 
-  <p class="watchlist-form__error" role="alert">
-    @if (generalError()) {
-      {{ generalError() | translate }}
-    }
-  </p>
+  <fieldset class="form-panel__group">
+    <legend class="form-panel__legend">{{ 'watchForm.groupCompany' | translate }}</legend>
+    <div class="form-panel__grid">
+      <div class="field">
+        <label class="field__label" [for]="fieldId('company')">
+          {{ 'watchForm.company' | translate }}
+          <span class="field__hint">({{ 'common.required' | translate }})</span>
+        </label>
+        <input
+          class="field__control"
+          formControlName="company"
+          autocomplete="off"
+          maxlength="120"
+          [id]="fieldId('company')"
+          [attr.aria-required]="true"
+          [attr.aria-invalid]="showError('company')"
+          [attr.aria-describedby]="showError('company') ? fieldId('company') + '-error' : null"
+        />
+        @if (showError('company')) {
+          <p class="field__error" [id]="fieldId('company') + '-error'">
+            {{ serverErrorKey('company') || errorKey('company') | translate }}
+          </p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" [for]="fieldId('website')">
+          {{ 'watchForm.website' | translate }}
+          <span class="field__hint">({{ 'common.required' | translate }})</span>
+        </label>
+        <input
+          class="field__control"
+          formControlName="website"
+          autocomplete="off"
+          maxlength="500"
+          [id]="fieldId('website')"
+          inputmode="url"
+          [placeholder]="'watchForm.websitePlaceholder' | translate"
+          [attr.aria-required]="true"
+          [attr.aria-invalid]="showError('website')"
+          [attr.aria-describedby]="showError('website') ? fieldId('website') + '-error' : null"
+        />
+        @if (showError('website')) {
+          <p class="field__error" [id]="fieldId('website') + '-error'">
+            {{ serverErrorKey('website') || errorKey('website') | translate }}
+          </p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" [for]="fieldId('careersUrl')">
+          {{ 'watchForm.careersUrl' | translate }}
+        </label>
+        <input
+          class="field__control"
+          formControlName="careersUrl"
+          autocomplete="off"
+          maxlength="500"
+          [id]="fieldId('careersUrl')"
+          inputmode="url"
+          [placeholder]="'watchForm.careersUrlPlaceholder' | translate"
+          [attr.aria-required]="false"
+          [attr.aria-invalid]="showError('careersUrl')"
+          [attr.aria-describedby]="
+            showError('careersUrl') ? fieldId('careersUrl') + '-error' : null
+          "
+        />
+        @if (showError('careersUrl')) {
+          <p class="field__error" [id]="fieldId('careersUrl') + '-error'">
+            {{ serverErrorKey('careersUrl') || errorKey('careersUrl') | translate }}
+          </p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" [for]="fieldId('location')">
+          {{ 'watchForm.location' | translate }}
+        </label>
+        <input
+          class="field__control"
+          formControlName="location"
+          autocomplete="off"
+          maxlength="120"
+          [id]="fieldId('location')"
+          [placeholder]="'watchForm.locationPlaceholder' | translate"
+          [attr.aria-required]="false"
+          [attr.aria-invalid]="showError('location')"
+          [attr.aria-describedby]="showError('location') ? fieldId('location') + '-error' : null"
+        />
+        @if (showError('location')) {
+          <p class="field__error" [id]="fieldId('location') + '-error'">
+            {{ serverErrorKey('location') || errorKey('location') | translate }}
+          </p>
+        }
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-panel__group">
+    <legend class="form-panel__legend">{{ 'watchForm.plan' | translate }}</legend>
+    <div class="form-panel__grid">
+      <div class="field field--wide" role="radiogroup" [attr.aria-labelledby]="fieldId('plan')">
+        <span class="field__label" [id]="fieldId('plan')">{{
+          'watchForm.planQuestion' | translate
+        }}</span>
+        <div class="segmented">
+          @for (plan of plans; track plan) {
+            <label class="segmented__option">
+              <input class="segmented__input" type="radio" formControlName="plan" [value]="plan" />
+              {{ 'plan.' + plan | translate }}
+            </label>
+          }
+        </div>
+      </div>
+      <div class="field field--wide">
+        <label class="field__label" [for]="fieldId('note')">{{
+          'watchForm.note' | translate
+        }}</label>
+        <textarea
+          class="field__control field__control--textarea"
+          formControlName="note"
+          rows="4"
+          maxlength="5000"
+          [id]="fieldId('note')"
+          [placeholder]="'watchForm.notePlaceholder' | translate"
+          [attr.aria-invalid]="showError('note')"
+          [attr.aria-describedby]="showError('note') ? fieldId('note') + '-error' : null"
+        ></textarea>
+        @if (showError('note')) {
+          <p class="field__error" [id]="fieldId('note') + '-error'">
+            {{ serverErrorKey('note') || errorKey('note') | translate }}
+          </p>
+        }
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="form-panel__foot">
+    <p class="form-panel__error" role="alert">
+      @if (generalError()) {
+        {{ generalError() | translate }}
+      }
+    </p>
+    <button class="button button--secondary button--small" type="button" (click)="cancel()">
+      {{ 'common.cancel' | translate }}
+    </button>
+    <button class="button button--primary button--small" type="submit" [disabled]="isSaving()">
+      {{ (isEditing() ? 'watchForm.saveChanges' : 'watchForm.save') | translate }}
+    </button>
+  </div>
 </form>

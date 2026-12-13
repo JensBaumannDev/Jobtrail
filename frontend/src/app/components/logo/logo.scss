@@ -1,0 +1,14 @@
+@use 'src/styles/abstracts' as *;
+
+:host {
+  display: block;
+  flex: none;
+  width: $logo-size;
+  height: $logo-size;
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

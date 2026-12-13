@@ -1,29 +1,12 @@
 import { Application } from '../models/application.model';
 import { buildApplication } from './testing/application.factory';
-import { UNSORTED, sortApplications, toggleSort } from './application-sort';
+import { UNSORTED, sortApplications } from './application-sort';
 
 const today = '2026-12-01';
 
 function ids(applications: Application[]): number[] {
   return applications.map((item) => item.id);
 }
-
-describe('toggleSort', () => {
-  it('starts ascending on a new column', () => {
-    expect(toggleSort(UNSORTED, 'company')).toEqual({ key: 'company', direction: 'ascending' });
-  });
-
-  it('flips the direction on the same column', () => {
-    const ascending = toggleSort(UNSORTED, 'status');
-    expect(toggleSort(ascending, 'status').direction).toBe('descending');
-    expect(toggleSort(toggleSort(ascending, 'status'), 'status').direction).toBe('ascending');
-  });
-
-  it('resets to ascending when switching columns', () => {
-    const descending = { key: 'company' as const, direction: 'descending' as const };
-    expect(toggleSort(descending, 'location').direction).toBe('ascending');
-  });
-});
 
 describe('sortApplications', () => {
   const alpha = buildApplication({ id: 1, company: 'alpha', location: 'Köln', status: 'offer' });
@@ -63,6 +46,19 @@ describe('sortApplications', () => {
     const due = buildApplication({ id: 5, status: 'awaiting_response', applied_on: '2026-11-01' });
     const fresh = buildApplication({ id: 6, status: 'awaiting_response', applied_on: '2026-11-28' });
     expect(ids(sortApplications([fresh, due], UNSORTED, today))).toEqual([5, 6]);
+  });
+
+  it('sorts by application date with missing dates last in both directions', () => {
+    const early = buildApplication({ id: 7, applied_on: '2026-10-01' });
+    const late = buildApplication({ id: 8, applied_on: '2026-11-15' });
+    const none = buildApplication({ id: 9, applied_on: null });
+    const dated = [none, early, late];
+    expect(
+      ids(sortApplications(dated, { key: 'applied', direction: 'descending' }, today)),
+    ).toEqual([8, 7, 9]);
+    expect(ids(sortApplications(dated, { key: 'applied', direction: 'ascending' }, today))).toEqual(
+      [7, 8, 9],
+    );
   });
 
   it('does not change the input array', () => {

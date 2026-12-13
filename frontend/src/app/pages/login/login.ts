@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PageHero } from '../../components/page-hero/page-hero';
+import { Logo } from '../../components/logo/logo';
 import { loginErrorKey } from '../../core/login-errors';
 import { AuthService } from '../../services/auth.service';
 
@@ -13,7 +13,7 @@ type LoginField = 'username' | 'password';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, TranslatePipe, PageHero],
+  imports: [ReactiveFormsModule, TranslatePipe, Logo],
   templateUrl: './login.html',
   styleUrl: './login.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -68,7 +68,7 @@ export class Login {
     this.errorKey.set(null);
     try {
       await action();
-      await this.router.navigate(['/applications']);
+      await this.router.navigate(['/']);
     } catch (error) {
       this.errorKey.set(toErrorKey(error));
     } finally {

@@ -12,7 +12,6 @@ import { NoteList } from '../note-list/note-list';
   templateUrl: './application-details.html',
   styleUrl: './application-details.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'application-details' },
 })
 export class ApplicationDetails {
   private readonly language = inject(LanguageService);
@@ -20,17 +19,12 @@ export class ApplicationDetails {
   readonly application = input.required<Application>();
   readonly editRequested = output<void>();
 
+  readonly websiteUrl = computed(() => safeHttpUrl(this.application().website));
+  readonly websiteHost = computed(() => displayHost(this.application().website));
   readonly jobAdUrl = computed(() => safeHttpUrl(this.application().job_ad_url));
   readonly jobAdHost = computed(() => displayHost(this.application().job_ad_url));
   readonly appliedOn = computed(() => this.formatDate(this.application().applied_on));
   readonly respondedOn = computed(() => this.formatDate(this.application().responded_on));
-  readonly isMissingDetails = computed(() => {
-    const application = this.application();
-    return !application.job_ad_url && !application.contact && !application.salary_expectation;
-  });
-  readonly hasFacts = computed(
-    () => !this.isMissingDetails() || this.appliedOn() !== '' || this.respondedOn() !== '',
-  );
 
   requestEdit(): void {
     this.editRequested.emit();

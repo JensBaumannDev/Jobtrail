@@ -38,15 +38,16 @@ The project has its own frontend and backend: an **Angular** app that can be ins
 
 * **Applications:** Company, website, role, location, work mode, status, next step with an appointment date, job ad link, contact person and salary expectation. The date applied and the date of the first response are set automatically when the status changes.
 * **Seven statuses:** Not applied, awaiting response, intro call scheduled, further interview, offer, rejected after application and rejected after interview, each with its own colour.
-* **Summary:** Active applications, response rate, appointments in the next seven days and follow-ups due (no answer after 14 days), plus a chart of applications by status.
-* **Search, filters and sorting:** Search while typing, filter by status, "remote only" and "follow-up due", sort by company, location, next appointment and status.
-* **Notes:** Several notes per application, shown in a details panel next to the facts.
+* **Dashboard:** The start page shows what comes next, the key figures (active applications, response rate, appointments in the next seven days, follow-ups due after 14 days without an answer) and the applications by status, laid out as the way from "not applied" to "offer" with rejections apart.
+* **Search, filters and sorting:** Search while typing, filter by status, "remote only" and "follow-up due", sort by company, location, next step, status and date applied. Lists show ten entries per page.
+* **Notes:** Several notes per application, shown when I open its card, next to the facts. Applications and watchlist entries open as cards inside the list, and add forms open at the top of the list.
 * **Watchlist:** Companies I'm interested in, with careers page, location and a plan. One click turns an entry into an application, and the note comes along.
 * **PDF overview:** Choose title, sections, columns and statuses, see a live A4 preview and print it or save it as a PDF.
 * **Undo instead of confirm:** Every delete happens right away and can be taken back from a toast.
 * **Guest demo:** Every guest gets their own temporary account with sample data. Nobody sees anyone else's entries, and everything is deleted after three hours or on logout.
 * **PWA:** Installable on desktop and phone. The app shell works offline and shows a clear message when there is no connection.
-* **Languages and themes:** German and English, light and dark mode.
+* **Languages:** German and English.
+* **Design:** One light design with a gradient page head, grey and lilac surfaces and white cards. There is no dark mode.
 * **Accessibility:** WCAG AA, full keyboard navigation, a minimum font size of 16px and sizes in `rem`, working down to 320px width.
 
 ---
@@ -144,9 +145,9 @@ Jobtrail/
 │   ├── nginx/                 # nginx inside the production frontend container
 │   └── src/
 │       ├── app/
-│       │   ├── components/    # Building blocks: list, forms, details, filters, PDF preview, toast
-│       │   ├── pages/         # Login, applications, watchlist, PDF overview, legal pages
-│       │   ├── services/      # API access, session, toasts, language, theme, connection
+│       │   ├── components/    # Building blocks: lists, forms, details, filters, pager, status distribution, PDF preview, footer, toast
+│       │   ├── pages/         # Dashboard, login, applications, watchlist, PDF overview, legal pages, 404
+│       │   ├── services/      # API access, session, toasts, language, connection
 │       │   └── core/          # Filters, sorting, summary and PDF logic as plain functions
 │       └── styles/            # SCSS abstracts and base styles
 ├── deploy/                    # nginx template for the server
@@ -164,7 +165,7 @@ The backend was developed test-first and has about 500 tests. They cover every e
 docker compose exec backend pytest --cov
 ```
 
-The frontend has about 110 unit tests for filters, sorting, the summary, services and components:
+The frontend has about 160 unit tests for filters, sorting, the summary, services and components:
 ```bash
 cd frontend
 npx ng test --watch=false

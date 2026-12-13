@@ -1,0 +1,211 @@
+@use 'src/styles/abstracts' as *;
+
+.surface {
+  margin-top: $surface-gap;
+  padding: $surface-padding $page-inline;
+  background: $color-surface;
+}
+
+.surface__inner {
+  max-width: $content-width;
+  margin-inline: auto;
+}
+
+.surface__title {
+  margin: 0 0 $surface-title-gap;
+  color: $color-ink;
+  font-size: $font-size-surface-title;
+  text-align: center;
+}
+
+.surface__message {
+  margin: 0;
+  padding: $space-xl $space-lg;
+  border-radius: $radius-card;
+  background: $color-card;
+  color: $color-label;
+  text-align: center;
+}
+
+.surface__message--error {
+  color: $color-error;
+}
+
+.card {
+  border-radius: $radius-card;
+  background: $color-card;
+}
+
+.area {
+  display: grid;
+  place-items: center;
+  width: $area-size;
+  height: $area-size;
+  flex: none;
+  border-radius: $radius-area;
+  color: $color-white;
+}
+
+.area--dashboard {
+  background: $color-area-dashboard;
+}
+
+.area--applications {
+  background: $color-area-applications;
+}
+
+.area--watchlist {
+  background: $color-area-watchlist;
+}
+
+.area--pdf {
+  background: $color-area-pdf;
+}
+
+.area__icon {
+  width: $area-icon-size;
+  height: $area-icon-size;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: $icon-stroke-width;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toolbar {
+  @include flex(row, wrap, space-between, center);
+  gap: $space-sm $space-lg;
+  margin-bottom: $space-xl;
+}
+
+.toolbar__count {
+  margin: 0;
+  color: $color-label;
+  font-size: $font-size-medium;
+  scroll-margin-top: calc(#{$nav-height} + #{$space-lg});
+}
+
+.toolbar__count-value {
+  color: $color-ink;
+  font-weight: $font-weight-bold;
+}
+
+.toolbar__actions {
+  @include flex(row, wrap, flex-end, center);
+  gap: $space-snug;
+}
+
+.sort-select {
+  @include flex(row, nowrap, flex-start, center);
+  gap: $space-snug;
+  color: $color-label;
+}
+
+.sort-select__control {
+  max-width: 100%;
+  height: $button-height-small;
+  padding-inline: $space-md;
+  border: 0;
+  border-radius: $radius-pill;
+  background-color: $color-card;
+  color: $color-ink;
+  font: inherit;
+  font-weight: $font-weight-semibold;
+
+  @include styled-select-field($space-md);
+}
+
+.search-field {
+  @include flex(row, nowrap, flex-start, center);
+  width: min(100%, #{$search-width});
+  height: $search-height;
+  padding: 0 $space-tight 0 $space-lg;
+  border-radius: $radius-pill;
+  background: $color-card;
+  box-shadow: $shadow-search;
+  cursor: text;
+
+  &:focus-within {
+    @include focus-ring($offset: 2px);
+  }
+}
+
+.search-field__icon {
+  width: $icon-size-large;
+  height: $icon-size-large;
+  flex: none;
+  fill: none;
+  stroke: $color-label;
+  stroke-width: $icon-stroke-width;
+  stroke-linecap: round;
+}
+
+.search-field__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 $space-sm;
+  border: 0;
+  background: none;
+  color: $color-ink;
+  font: inherit;
+  font-size: $font-size-medium;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.chips {
+  @include flex(row, wrap, center, center);
+  gap: $space-xs;
+}
+
+.chip {
+  @include flex(row, nowrap, center, center);
+  gap: $space-xs;
+  min-height: $button-height-small;
+  padding: 0 $space-md;
+  border: 0;
+  border-radius: $radius-pill;
+  background: $chip-background;
+  color: $color-ink;
+  font: inherit;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-link;
+  }
+
+  &[aria-pressed='true'] {
+    background: $color-blue;
+    color: $color-white;
+  }
+}
+
+.chip__count {
+  font-weight: $font-weight-medium;
+  opacity: 0.85;
+}
+
+/* #region RESPONSIVE */
+@include narrow {
+  .page-hero__actions > .button,
+  .toolbar__actions,
+  .toolbar__actions .button,
+  .sort-select {
+    width: 100%;
+  }
+
+  .search-field {
+    height: $search-height-small;
+  }
+
+  .sort-select {
+    flex-direction: column;
+    align-items: stretch;
+    gap: $space-tight;
+  }
+}
+/* #endregion */

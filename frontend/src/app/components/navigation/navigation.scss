@@ -8,34 +8,85 @@
 }
 
 .navigation {
-  position: relative;
-  border-bottom: 1px solid $color-line;
+  border-bottom: 1px solid $color-line-soft;
   background: $color-background;
 }
 
 .navigation__bar {
-  @include flex(row, nowrap, space-between, center);
+  @include page-width;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: $space-md;
   height: $nav-height;
 }
 
 .navigation__brand {
-  margin-right: auto;
+  @include flex(row, nowrap, flex-start, center);
+  gap: $space-snug;
+  justify-self: start;
   color: $color-ink;
   font-size: $font-size-brand;
   font-weight: $font-weight-bold;
-  letter-spacing: -0.03em;
+  letter-spacing: $letter-spacing-brand;
   white-space: nowrap;
+}
+
+.navigation__brand-accent {
+  background: $color-brand-gradient;
+  background-clip: text;
+  color: transparent;
+}
+
+.navigation__links {
+  justify-self: center;
+}
+
+.navigation__list {
+  @include flex(row, nowrap, center, center);
+  gap: $nav-gap;
+}
+
+.navigation__link {
+  display: block;
+  padding-block: $space-tight;
+  color: $color-text;
+  white-space: nowrap;
+  transition: color $duration-fast $ease;
+
+  &:hover {
+    color: $color-link;
+  }
+}
+
+.navigation__link--active {
+  color: $color-link;
+  font-weight: $font-weight-bold;
+}
+
+.navigation__end {
+  @include flex(row, nowrap, flex-end, center);
+  grid-column: 3;
+  gap: $space-xs;
+}
+
+.navigation__login--current {
+  display: none;
 }
 
 .navigation__menu-button {
   display: none;
   width: $control-size;
   height: $control-size;
-  border: 1px solid $color-line;
-  border-radius: $radius-button;
-  background: $color-surface;
+  border: 0;
+  border-radius: $radius-pill;
+  background: transparent;
   color: $color-ink;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-surface;
+  }
 }
 
 .navigation__menu-icon {
@@ -44,134 +95,72 @@
 }
 
 .navigation__menu {
-  display: contents;
-}
-
-.navigation__links {
-  order: 1;
-}
-
-.navigation__theme {
-  order: 2;
-}
-
-.navigation__actions {
-  @include flex(row, nowrap, flex-start, center);
-  order: 3;
+  @include flex(column, nowrap, flex-start, stretch);
   gap: $space-md;
+  padding: $space-xs $page-inline $space-lg;
+  border-top: 1px solid $color-line-soft;
 }
 
-.navigation__guest-actions {
-  @include flex(row, nowrap, flex-end, center);
-  gap: $space-md;
-}
-
-.navigation__list {
+.navigation__menu-link {
   @include flex(row, nowrap, flex-start, center);
-  gap: $space-2xs;
-}
-
-.navigation__link {
-  display: block;
-  padding: $space-xs $space-sm;
-  border-radius: $radius-button;
-  color: $color-label;
-  font-weight: $font-weight-semibold;
-  white-space: nowrap;
-  transition:
-    background-color $duration-fast $ease,
-    color $duration-fast $ease;
-
-  &:hover {
-    background: $color-surface;
-    color: $color-ink;
-  }
-}
-
-.navigation__link--active {
+  min-height: $button-height;
+  border-bottom: 1px solid $color-line-soft;
   color: $color-ink;
+  font-size: $font-size-large;
+  font-weight: $font-weight-semibold;
 }
 
-.navigation__button {
-  min-height: $control-size;
-  padding-inline: $space-md;
+.navigation__menu-link--active {
+  color: $color-link;
 }
 
-.navigation__button--current {
-  display: none;
+.navigation__menu-logout {
+  align-self: flex-start;
 }
 
 .navigation__guest-notice {
-  border-block: 1px solid $color-notice-line;
-  background: $color-notice;
-  color: $color-notice-text;
-  font-weight: $font-weight-semibold;
-  text-align: center;
+  @include flex(row, nowrap, center, center);
+  gap: $space-snug;
+  padding: $space-sm $page-inline;
+  background: $color-blue;
+  color: $color-white;
 }
 
-.navigation__guest-text {
-  display: block;
-  padding-block: $space-xs;
+.navigation__guest-icon {
+  flex: none;
+  width: $icon-size;
+  height: $icon-size;
 }
 
 /* #region RESPONSIVE */
 @include below-tablet {
   .navigation__bar {
-    gap: $space-sm;
+    grid-template-columns: 1fr auto;
   }
 
-  .navigation__actions,
-  .navigation__guest-actions {
-    gap: $space-sm;
+  .navigation__links {
+    display: none;
   }
 
-  .navigation__link {
-    padding-inline: $space-sm;
-  }
-}
-
-@include phone {
-  .navigation__theme {
-    order: 0;
+  .navigation__end {
+    grid-column: 2;
   }
 
   .navigation__menu-button {
     @include flex(row, nowrap, center, center);
     flex: none;
-    order: 1;
   }
+}
 
+@include above-tablet {
   .navigation__menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    z-index: $z-index-dropdown;
     display: none;
-    padding: $space-sm $gutter $space-lg;
-    border-bottom: 1px solid $color-line;
-    background: $color-background;
   }
+}
 
-  .navigation__menu--open {
-    @include flex(column, nowrap, flex-start, stretch);
-    gap: $space-md;
-  }
-
-  .navigation__list {
-    @include flex(column, nowrap, flex-start, stretch);
-  }
-
-  .navigation__link {
-    padding: $space-sm;
-  }
-
-  .navigation__actions {
-    justify-content: space-between;
-  }
-
-  .navigation__guest-actions {
-    gap: $space-xs;
+@include small {
+  .navigation__logout {
+    display: none;
   }
 }
 /* #endregion */

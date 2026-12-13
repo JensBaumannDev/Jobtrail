@@ -3,7 +3,7 @@
   "short_name": "Jobtrail",
   "description": "Personal job application tracker",
   "id": "/",
-  "start_url": "/applications",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",

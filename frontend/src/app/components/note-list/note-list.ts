@@ -60,6 +60,7 @@ export class NoteList {
 
   readonly idPrefix = `note-list-${nextNoteListId++}`;
   readonly editingId = signal<number | null>(null);
+  readonly adding = signal(false);
   readonly saving = signal(false);
   readonly errorKey = signal<string | null>(null);
   readonly notes = computed(() => {
@@ -86,7 +87,14 @@ export class NoteList {
     return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date);
   }
 
+  startAdd(): void {
+    this.resetForm();
+    this.adding.set(true);
+    this.focusTitle();
+  }
+
   startEdit(note: Note): void {
+    this.adding.set(false);
     this.editingId.set(note.id);
     this.errorKey.set(null);
     this.form.reset({ title: note.title, text: note.text });
@@ -94,8 +102,11 @@ export class NoteList {
   }
 
   cancelEdit(): void {
+    const editedId = this.editingId();
     this.resetForm();
-    this.focusTitle();
+    this.focusAfterRender(
+      editedId === null ? `#${this.idPrefix}-add` : `#${this.editButtonId(editedId)}`,
+    );
   }
 
   async submit(): Promise<void> {
@@ -144,7 +155,7 @@ export class NoteList {
   private finishSave(editingId: number | null): void {
     this.toastService.show(editingId === null ? 'notes.saved' : 'notes.updated');
     this.resetForm();
-    this.focusTitle();
+    this.focusAfterRender(`#${this.idPrefix}-heading`);
   }
 
   private stopEditing(noteId: number): void {
@@ -159,6 +170,7 @@ export class NoteList {
   }
 
   private resetForm(): void {
+    this.adding.set(false);
     this.editingId.set(null);
     this.errorKey.set(null);
     this.form.reset();

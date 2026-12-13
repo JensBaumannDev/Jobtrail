@@ -67,6 +67,12 @@
       "tooLong": "That is too long. Please shorten it a little.",
       "required": "Please fill in this field.",
       "invalid": "Please check this field."
+    },
+    "close": "Close form",
+    "groups": {
+      "company": "Company and role",
+      "state": "Progress",
+      "more": "More details"
     }
   },
   "details": {
@@ -75,8 +81,9 @@
     "salary": "Salary expectation",
     "appliedOn": "Applied on",
     "respondedOn": "First response",
-    "empty": "No job ad, contact person or salary expectation added yet.",
-    "addNow": "Add them now"
+    "title": "Details",
+    "website": "Website",
+    "open": "Not set yet"
   },
   "notes": {
     "heading": "Notes",
@@ -94,20 +101,19 @@
     "updated": "Note updated",
     "deleted": "Note deleted",
     "emptyError": "Add a title or some text so the note isn't empty.",
-    "tooLong": "The note is too long. Please shorten it a little."
+    "tooLong": "The note is too long. Please shorten it a little.",
+    "add": "New note"
   },
   "applications": {
-    "eyebrow": "Application tracker",
     "title": "Every application at a glance",
     "subtitle": "All the way to a permanent job",
     "lead": "See where each Fullstack Developer application stands, when to follow up and what comes next.",
     "add": "Add application",
-    "toList": "Go to list",
-    "overview": "Overview",
-    "listTitle": "Applications",
-    "listSubtitle": "Where each one stands",
+    "listTitle": "Where each application stands",
     "empty": "No applications yet. Use “Add application” to create your first one.",
-    "created": "{{company}} is now on your list"
+    "created": "{{company}} is now on your list",
+    "count": "of {{total}} applications",
+    "pagerLabel": "Pages of the application list"
   },
   "summary": {
     "active": "Active",
@@ -120,7 +126,18 @@
   },
   "distribution": {
     "title": "Distribution by status",
-    "total": "{{total}} entries, {{sent}} sent"
+    "total": "{{total}} entries, {{sent}} sent",
+    "rejected": {
+      "zero": "No rejections",
+      "one": "1 rejection",
+      "many": "{{count}} rejections"
+    },
+    "steps": {
+      "notApplied": "Not applied",
+      "awaiting": "Waiting",
+      "interview": "Interviewing",
+      "offer": "Offer"
+    }
   },
   "filters": {
     "label": "Filter applications",
@@ -129,25 +146,17 @@
     "status": "Filter by status",
     "allStatuses": "All statuses ({{count}})",
     "remoteOnly": "Remote only",
-    "followUpOnly": "Follow-up due"
+    "followUpOnly": "Follow-up due",
+    "all": "All"
   },
   "list": {
     "columnCompany": "Company",
     "columnLocation": "Location",
     "columnNext": "Next step",
     "columnStatus": "Status",
-    "sortBy": "Sort by {{column}}",
-    "sortActive": "Sort by {{column}}, currently {{direction}}",
-    "ascending": "ascending",
-    "descending": "descending",
     "noMatches": "No applications match this selection.",
-    "websiteMissing": "Website missing",
     "websiteMissingFor": "Website missing for {{company}}, add it now",
-    "details": "Details",
-    "detailsFor": "Details for {{company}}, notes: {{count}}",
     "locationOpen": "Location open",
-    "followUp": "Follow up",
-    "noNextStep": "No next step",
     "date": {
       "overdue": "Overdue · {{date}}",
       "today": "Today",
@@ -160,15 +169,17 @@
     "appliedOneDay": "Applied {{date}} · 1 day ago",
     "appliedDays": "Applied {{date}} · {{days}} days ago",
     "statusOf": "Status of {{company}}",
-    "editCompany": "Edit {{company}}",
-    "deleteCompany": "Delete {{company}}",
     "saved": "{{company}} saved",
     "statusChanged": "{{company}} is now “{{status}}”",
     "deleted": "{{company}} deleted",
     "appliedPlanned": "Application planned for {{date}}",
-    "sortLabel": "Sort by",
+    "sortLabel": "Sort",
     "sortDefault": "Next steps first",
-    "sortOption": "{{column}}, {{direction}}"
+    "sortNewest": "Newest application first",
+    "sortOldest": "Oldest application first",
+    "sortCompany": "Company, A to Z",
+    "sortStatus": "Status",
+    "followUpDue": "Follow-up due"
   },
   "nav": {
     "skipToContent": "Skip to content",
@@ -180,22 +191,23 @@
     "logout": "Log out",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "guestNotice": "Demo mode: your data will be deleted at {{time}}. Please don't enter real personal data.",
-    "logoutFailed": "Logging out didn't work. Please try again."
+    "guestLabel": "Demo mode:",
+    "guestNotice": "Your data will be deleted at {{time}}. Please don't enter real personal data.",
+    "logoutFailed": "Logging out didn't work. Please try again.",
+    "dashboard": "Dashboard"
   },
   "footer": {
-    "label": "Legal",
+    "label": "Footer",
+    "areas": "Sections",
+    "account": "Account",
+    "about": "About Jobtrail",
     "imprint": "Legal notice",
     "privacy": "Privacy"
-  },
-  "theme": {
-    "darkMode": "Dark mode"
   },
   "language": {
     "switchTo": "Switch language to {{language}}"
   },
   "login": {
-    "eyebrow": "Welcome",
     "title": "Jobtrail",
     "subtitle": "The job application tracker",
     "accountTitle": "Login",
@@ -212,13 +224,14 @@
     "genericError": "That didn't work. Please try again.",
     "demoBusyError": "The demo is busy right now. Please try again later.",
     "sessionExpired": "Your session has expired. Please log in again.",
-    "guestRateLimitError": "Too many guest logins from your network. Please try again in an hour."
+    "guestRateLimitError": "Too many guest logins from your network. Please try again in an hour.",
+    "lead": "All applications, appointments and notes in one place, so no reply gets lost."
   },
   "notFound": {
-    "eyebrow": "Error 404",
     "title": "Page not found",
     "subtitle": "This address doesn't exist here",
-    "back": "Back to overview"
+    "back": "Back to overview",
+    "lead": "The link is outdated or mistyped. You can find everything again from the overview."
   },
   "legal": {
     "title": "Legal Notice",
@@ -239,7 +252,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "date": "Status: November 2026",
+    "date": "Status: December 2026",
     "overview": {
       "title": "1. Data protection at a glance",
       "text1": "The following information provides a simple overview of what happens to your personal data when you use Jobtrail. Personal data is any data with which you can be personally identified. Jobtrail does not use any advertising services, does no tracking and does not create user profiles."
@@ -276,8 +289,8 @@
     },
     "localStorage": {
       "title": "7. Storage on your device",
-      "text1": "Your choice of light or dark mode and of the language is saved in your browser's local storage (localStorage), so it stays the same on your next visit.",
-      "text2": "These settings stay on your device and are not sent to the server. You can delete them at any time in your browser settings. The legal basis is § 25 (2) no. 2 TDDDG."
+      "text1": "Your choice of language is saved in your browser's local storage (localStorage), so it stays the same on your next visit.",
+      "text2": "This setting stays on your device and is not sent to the server. You can delete it at any time in your browser settings. The legal basis is § 25 (2) no. 2 TDDDG."
     },
     "rights": {
       "title": "8. Your rights",
@@ -294,27 +307,31 @@
     }
   },
   "watchlist": {
-    "eyebrow": "Watchlist",
     "title": "Companies to watch",
     "subtitle": "Before you apply",
-    "sectionLabel": "Saved companies",
     "loading": "Loading your watchlist …",
     "searchPlaceholder": "Search company, location or note",
     "searchLabel": "Search watchlist",
     "filterLabel": "Filter watchlist",
     "allCompanies": "All companies",
-    "empty": "No companies saved yet. Add the first one with the form.",
+    "empty": "No companies saved yet. Use “Save company” to add the first one.",
     "noMatches": "No companies match this selection.",
     "careersPage": "Careers page",
     "convert": "Create application",
-    "editLabel": "Edit {{company}}",
-    "removeLabel": "Remove {{company}}",
     "removed": "{{company}} removed",
     "converted": "{{company}} is now in your applications",
     "convertFailed": "Couldn't create the application for {{company}}. Please try again.",
     "convertedHint": "{{company}} is now in your applications.",
     "toApplications": "Go to applications",
-    "listHeading": "Your saved companies"
+    "listHeading": "Your saved companies",
+    "lead": "Save companies you are interested in and turn an entry into an application with one click.",
+    "noNote": "No note",
+    "noNoteFor": "No note about {{company}} yet.",
+    "editNote": "Edit note",
+    "addNote": "Add note",
+    "countOne": "company saved",
+    "countMany": "companies saved",
+    "pagerLabel": "Pages of the watchlist"
   },
   "watchForm": {
     "createTitle": "Save a company",
@@ -324,13 +341,11 @@
     "websitePlaceholder": "e.g. company.com",
     "careersUrl": "Careers page",
     "careersUrlPlaceholder": "e.g. company.com/jobs",
-    "optional": "(optional)",
     "location": "Location",
     "locationPlaceholder": "e.g. Hamburg",
     "plan": "Plan",
     "note": "Note",
     "notePlaceholder": "What do you want to remember about this company?",
-    "create": "Save company",
     "saveChanges": "Save changes",
     "created": "{{company}} saved",
     "updated": "{{company}} updated",
@@ -342,14 +357,17 @@
       "tooLong": "This text is too long.",
       "required": "Please fill in this field.",
       "checkField": "Please check this field."
-    }
+    },
+    "groupCompany": "Company",
+    "planQuestion": "What do you plan?",
+    "save": "Save company"
   },
   "pdf": {
-    "eyebrow": "Create a PDF",
     "title": "Your overview",
     "subtitle": "as a PDF",
     "sectionLabel": "Build your PDF",
-    "loading": "Loading your applications …"
+    "loading": "Loading your applications …",
+    "lead": "Choose what goes into the overview. The preview shows exactly what the PDF will contain."
   },
   "pdfOptions": {
     "settingsToggle": "Adjust settings",
@@ -405,5 +423,58 @@
   },
   "connection": {
     "offline": "No internet connection. Your data can't be loaded or saved right now."
+  },
+  "pager": {
+    "range": "{{from}}–{{to}} of {{total}}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{page}}"
+  },
+  "stageParts": {
+    "intro_call_scheduled": "intro call",
+    "further_interview": "further round",
+    "rejected_after_application": "after applying",
+    "rejected_after_interview": "after interview"
+  },
+  "dashboard": {
+    "title": "Where you stand today",
+    "leadUpcoming": {
+      "zero": "No appointments in the next seven days.",
+      "one": "One appointment in the next seven days.",
+      "many": "{{count}} appointments in the next seven days."
+    },
+    "leadFollowUp": {
+      "zero": "No application is waiting for you to follow up.",
+      "one": "One application is waiting for you to follow up.",
+      "many": "{{count}} applications are waiting for you to follow up."
+    },
+    "upcomingTitle": "What comes next",
+    "followUpDue": "Follow-up due",
+    "followUpText": "Follow up",
+    "nothingUpcoming": "Nothing is coming up. Add new appointments to an application as its next step.",
+    "overviewTitle": "Overview",
+    "overviewText": "All applications added up",
+    "areasTitle": "Go to",
+    "applicationsText": "All applications with status, next step and notes.",
+    "applicationsCount": {
+      "zero": "No entries yet",
+      "one": "1 entry",
+      "many": "{{count}} entries"
+    },
+    "watchlistText": "Companies you still want to apply to.",
+    "watchlistCount": {
+      "zero": "No companies saved yet",
+      "one": "1 company, {{planned}} of them planned",
+      "many": "{{count}} companies, {{planned}} of them planned"
+    },
+    "pdfText": "Your overview as a PDF to print or pass on.",
+    "pdfCount": {
+      "zero": "No applications yet",
+      "one": "1 application ready",
+      "many": "{{count}} applications ready"
+    },
+    "toList": "To the list",
+    "toWatchlist": "To the watchlist",
+    "toPdf": "Put together a PDF"
   }
 }

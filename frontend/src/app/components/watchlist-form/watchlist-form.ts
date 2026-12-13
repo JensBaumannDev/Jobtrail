@@ -51,6 +51,8 @@ const REQUIRED_KEYS: Partial<Record<WatchField, string>> = {
   website: 'watchForm.errors.websiteRequired',
 };
 
+let nextWatchFormId = 1;
+
 function requiredText(control: AbstractControl<string>): ValidationErrors | null {
   return control.value.trim() ? null : { required: true };
 }
@@ -94,6 +96,7 @@ export class WatchlistForm {
   readonly cancelled = output<void>();
 
   readonly plans = WATCH_PLANS;
+  readonly idPrefix = `watch-form-${nextWatchFormId++}`;
   readonly isEditing = computed(() => this.item() !== null);
   readonly isSaving = signal(false);
   readonly submitted = signal(false);
@@ -210,8 +213,7 @@ export class WatchlistForm {
       plan: item.plan,
       note: item.note,
     });
-    this.host.nativeElement.scrollIntoView({ block: 'nearest' });
-    this.fieldElement('company')?.focus({ preventScroll: true });
+    this.fieldElement('company')?.focus();
   }
 
   private resetForm(): void {
@@ -225,7 +227,11 @@ export class WatchlistForm {
     this.fieldElement(field ?? 'company')?.focus();
   }
 
+  fieldId(field: WatchField): string {
+    return `${this.idPrefix}-${field}`;
+  }
+
   private fieldElement(field: WatchField): HTMLElement | null {
-    return this.host.nativeElement.querySelector<HTMLElement>(`#watch-${field}`);
+    return this.host.nativeElement.querySelector<HTMLElement>(`#${this.fieldId(field)}`);
   }
 }

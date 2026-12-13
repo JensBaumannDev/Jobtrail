@@ -20,8 +20,26 @@
   }
 }
 
-@mixin phone {
-  @media (max-width: #{vars.$breakpoint-phone}) {
+@mixin narrow {
+  @media (max-width: #{vars.$breakpoint-narrow}) {
+    @content;
+  }
+}
+
+@mixin medium {
+  @media (max-width: #{vars.$breakpoint-medium}) {
+    @content;
+  }
+}
+
+@mixin below-list {
+  @media (max-width: #{vars.$breakpoint-list}) {
+    @content;
+  }
+}
+
+@mixin above-tablet {
+  @media (min-width: #{vars.$breakpoint-tablet + 1px}) {
     @content;
   }
 }
@@ -32,15 +50,16 @@
   }
 }
 
-@mixin below-desktop {
-  @media (max-width: #{vars.$breakpoint-desktop}) {
-    @content;
-  }
-}
-
 @mixin container {
   width: min(#{vars.$container-width}, 100% - 2 * #{vars.$gutter});
   margin-inline: auto;
+}
+
+@mixin page-width {
+  box-sizing: content-box;
+  max-width: vars.$content-width;
+  margin-inline: auto;
+  padding-inline: vars.$page-inline;
 }
 
 @mixin focus-ring($color: vars.$color-blue, $offset: 3px) {
@@ -60,48 +79,11 @@
 @mixin heading-page {
   font-size: vars.$font-size-page;
   letter-spacing: vars.$letter-spacing-heading;
-  line-height: 1;
+  line-height: vars.$line-height-page;
 }
 
 @mixin heading-second-line {
   color: vars.$color-subtle;
-}
-
-@mixin surface-card {
-  padding: clamp(#{fn.rem(24)}, 2.6vw, #{fn.rem(36)});
-  border-radius: vars.$radius-surface;
-  background: vars.$color-surface;
-}
-
-@mixin stage {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  background: vars.$color-stage;
-  color: vars.$color-on-stage;
-}
-
-@mixin button-row {
-  @include flex(row, wrap, flex-start, center);
-  gap: fn.rem(10);
-}
-
-@mixin icon-button {
-  @include flex(row, nowrap, center, center);
-  width: vars.$control-size;
-  height: vars.$control-size;
-  border: 0;
-  border-radius: vars.$radius-button;
-  background: transparent;
-  color: vars.$color-label;
-  transition:
-    background-color vars.$duration-fast vars.$ease,
-    color vars.$duration-fast vars.$ease;
-
-  &:hover {
-    background: vars.$color-surface;
-    color: vars.$color-ink;
-  }
 }
 
 @mixin styled-select-picker {

@@ -1,73 +1,93 @@
 <app-page-hero
+  area="applications"
   [title]="'applications.title' | translate"
   [subtitle]="'applications.subtitle' | translate"
-  [eyebrow]="'applications.eyebrow' | translate"
   [lead]="'applications.lead' | translate"
 >
-  <button
-    class="button button--primary"
-    type="button"
-    [disabled]="loadState() !== 'ready'"
-    [attr.aria-expanded]="formOpen()"
-    [attr.aria-controls]="formOpen() ? 'application-add-panel' : null"
-    (click)="openForm($event)"
-  >
-    {{ 'applications.add' | translate }}
-  </button>
-  <button class="button button--secondary" type="button" (click)="showList()">
-    {{ 'applications.toList' | translate }}
-  </button>
+  <app-application-filters
+    [(filters)]="filters"
+    [counts]="statusCounts()"
+    [chipCounts]="chipCounts()"
+  />
 </app-page-hero>
 
-<div class="applications container">
-  @switch (loadState()) {
-    @case ('loading') {
-      <p class="applications__message" role="status">{{ 'common.loading' | translate }}</p>
-    }
-    @case ('error') {
-      <p class="applications__message applications__message--error" role="alert">
-        {{ 'common.loadError' | translate }}
-      </p>
-    }
-    @default {
-      <section class="applications__overview" aria-labelledby="applications-overview-title">
-        <h2 class="visually-hidden" id="applications-overview-title">
-          {{ 'applications.overview' | translate }}
-        </h2>
-        <app-application-summary [summary]="summary()" />
-        <app-status-distribution [applications]="applications()" />
-      </section>
+<section class="surface applications" aria-labelledby="applications-list-title">
+  <div class="surface__inner">
+    <h2 class="surface__title" id="applications-list-title" tabindex="-1" #listTitle>
+      {{ 'applications.listTitle' | translate }}
+    </h2>
 
-      <section class="applications__pipeline" aria-labelledby="applications-list-title">
-        <div class="applications__head">
-          <h2 class="applications__title" id="applications-list-title" tabindex="-1" #listTitle>
-            {{ 'applications.listTitle' | translate }}
-            <span class="applications__title-second">{{ 'applications.listSubtitle' | translate }}</span>
-          </h2>
-          <app-application-filters [(filters)]="filters" [counts]="statusCounts()" />
+    @switch (loadState()) {
+      @case ('loading') {
+        <p class="surface__message" role="status">{{ 'common.loading' | translate }}</p>
+      }
+      @case ('error') {
+        <p class="surface__message surface__message--error" role="alert">
+          {{ 'common.loadError' | translate }}
+        </p>
+      }
+      @default {
+        <div class="toolbar">
+          <p class="toolbar__count" #count>
+            <span class="toolbar__count-value">{{ sortedApplications().length }}</span>
+            {{ 'applications.count' | translate: { total: applications().length } }}
+          </p>
+          <div class="toolbar__actions">
+            <label class="sort-select">
+              {{ 'list.sortLabel' | translate }}
+              <select
+                class="sort-select__control"
+                [value]="sortValue()"
+                (change)="chooseSort($event)"
+              >
+                @for (option of sortOptions; track option.value) {
+                  <option [value]="option.value" [selected]="sortValue() === option.value">
+                    {{ option.labelKey | translate }}
+                  </option>
+                }
+              </select>
+            </label>
+            <button
+              class="button button--primary button--small"
+              type="button"
+              [attr.aria-expanded]="formOpen()"
+              [attr.aria-controls]="formOpen() ? 'application-add-panel' : null"
+              (click)="openForm($event)"
+            >
+              {{ 'applications.add' | translate }}
+            </button>
+          </div>
         </div>
 
         @if (formOpen()) {
-          <div class="applications__panel" id="application-add-panel" #addPanel>
+          <div id="application-add-panel" #addPanel>
             <app-application-form (saved)="formSaved($event)" (cancelled)="formCancelled()" />
           </div>
         }
 
         @if (applications().length === 0) {
-          <div class="applications__empty">
-            <p class="applications__empty-text">{{ 'applications.empty' | translate }}</p>
-            <button class="button button--primary" type="button" (click)="openForm($event)">
-              {{ 'applications.add' | translate }}
-            </button>
-          </div>
+          <p class="entry__empty">{{ 'applications.empty' | translate }}</p>
         } @else {
+          <div class="entry-columns applications__columns" aria-hidden="true">
+            <span>{{ 'list.columnCompany' | translate }}</span>
+            <span>{{ 'list.columnLocation' | translate }}</span>
+            <span>{{ 'list.columnNext' | translate }}</span>
+            <span>{{ 'list.columnStatus' | translate }}</span>
+            <span></span>
+          </div>
           <app-application-list
-            [applications]="filteredApplications()"
+            [applications]="pageApplications()"
             [today]="today"
             (deleteRequested)="deleteApplication($event)"
           />
+          <app-pager
+            [total]="sortedApplications().length"
+            [label]="'applications.pagerLabel' | translate"
+            [page]="page()"
+            (pageChange)="goToPage($event)"
+          />
         }
-      </section>
+      }
     }
-  }
-</div>
+  </div>
+</section>

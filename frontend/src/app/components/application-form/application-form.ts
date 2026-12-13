@@ -21,7 +21,6 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { NgTemplateOutlet } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { guestLimitKey } from '../../core/server-errors';
 import { normalizeWebsite } from '../../core/url';
@@ -39,7 +38,10 @@ import { serverErrorKeys } from './server-error-key';
 
 type FieldName = keyof ApplicationInput;
 type FieldKind = 'text' | 'url' | 'date' | 'workMode' | 'status';
-type TextFieldName = 'company' | 'role' | 'location' | 'next_step' | 'contact' | 'salary_expectation';
+type TextFieldName =
+  'company' | 'role' | 'location' | 'next_step' | 'contact' | 'salary_expectation';
+
+type FieldGroup = 'company' | 'state' | 'more';
 
 interface FieldConfig {
   name: FieldName;
@@ -47,24 +49,65 @@ interface FieldConfig {
   maxLength: number;
   required: boolean;
   wide: boolean;
+  group: FieldGroup;
+}
+
+interface FieldGroupConfig {
+  key: FieldGroup;
+  fields: readonly FieldConfig[];
 }
 
 const DEFAULT_ROLE = 'Fullstack Developer';
 const DEFAULT_STATUS: ApplicationStatus = 'awaiting_response';
 
 const FIELDS: readonly FieldConfig[] = [
-  { name: 'company', kind: 'text', maxLength: 120, required: true, wide: false },
-  { name: 'website', kind: 'url', maxLength: 500, required: true, wide: false },
-  { name: 'role', kind: 'text', maxLength: 120, required: false, wide: false },
-  { name: 'location', kind: 'text', maxLength: 120, required: false, wide: false },
-  { name: 'work_mode', kind: 'workMode', maxLength: 0, required: false, wide: false },
-  { name: 'status', kind: 'status', maxLength: 0, required: false, wide: false },
-  { name: 'next_step', kind: 'text', maxLength: 200, required: false, wide: false },
-  { name: 'next_step_on', kind: 'date', maxLength: 0, required: false, wide: false },
-  { name: 'job_ad_url', kind: 'url', maxLength: 500, required: false, wide: true },
-  { name: 'contact', kind: 'text', maxLength: 120, required: false, wide: false },
-  { name: 'salary_expectation', kind: 'text', maxLength: 60, required: false, wide: false },
+  { name: 'company', kind: 'text', maxLength: 120, required: true, wide: false, group: 'company' },
+  { name: 'website', kind: 'url', maxLength: 500, required: true, wide: false, group: 'company' },
+  { name: 'role', kind: 'text', maxLength: 120, required: false, wide: false, group: 'company' },
+  {
+    name: 'location',
+    kind: 'text',
+    maxLength: 120,
+    required: false,
+    wide: false,
+    group: 'company',
+  },
+  {
+    name: 'work_mode',
+    kind: 'workMode',
+    maxLength: 0,
+    required: false,
+    wide: true,
+    group: 'company',
+  },
+  { name: 'status', kind: 'status', maxLength: 0, required: false, wide: false, group: 'state' },
+  { name: 'next_step', kind: 'text', maxLength: 200, required: false, wide: false, group: 'state' },
+  {
+    name: 'next_step_on',
+    kind: 'date',
+    maxLength: 0,
+    required: false,
+    wide: false,
+    group: 'state',
+  },
+  { name: 'job_ad_url', kind: 'url', maxLength: 500, required: false, wide: true, group: 'more' },
+  { name: 'contact', kind: 'text', maxLength: 120, required: false, wide: false, group: 'more' },
+  {
+    name: 'salary_expectation',
+    kind: 'text',
+    maxLength: 60,
+    required: false,
+    wide: false,
+    group: 'more',
+  },
 ];
+
+const FIELD_GROUPS: readonly FieldGroupConfig[] = (['company', 'state', 'more'] as const).map(
+  (key) => ({
+    key,
+    fields: FIELDS.filter((field) => field.group === key),
+  }),
+);
 
 const PLACEHOLDER_FIELDS: ReadonlySet<FieldName> = new Set([
   'website',
@@ -113,7 +156,7 @@ function isFieldErrors(value: unknown): value is FieldErrors {
 
 @Component({
   selector: 'app-application-form',
-  imports: [ReactiveFormsModule, TranslatePipe, NgTemplateOutlet],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './application-form.html',
   styleUrl: './application-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -127,11 +170,11 @@ export class ApplicationForm {
   private prefilledId: number | null = null;
 
   readonly application = input<Application | null>(null);
-  readonly headingLevel = computed(() => (this.application() ? 4 : 3));
   readonly saved = output<Application>();
   readonly cancelled = output<void>();
 
   readonly fields = FIELDS;
+  readonly groups = FIELD_GROUPS;
   readonly workModes = WORK_MODES;
   readonly statuses = APPLICATION_STATUSES;
   readonly idPrefix = `application-form-${nextFormId++}`;

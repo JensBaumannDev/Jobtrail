@@ -2,20 +2,14 @@
 
 :host {
   display: grid;
-  gap: $space-sm;
+  align-content: start;
+  gap: $space-xs;
   min-width: 0;
-}
-
-.note-list__heading {
-  margin: 0;
-  color: $color-ink;
-  font-size: $font-size-base;
-  font-weight: $font-weight-bold;
 }
 
 .note-list__items {
   display: grid;
-  gap: $space-sm;
+  gap: $space-xs;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -23,12 +17,13 @@
 
 .note-list__item {
   min-width: 0;
-  padding: $space-sm $space-md;
-  border-radius: $radius-button;
-  background: $color-card-fill;
+  padding: $space-md;
+  border-radius: $radius-note;
+  background: $color-surface;
 }
 
 .note-list__item--editing {
+  background: $color-card;
   outline: 2px solid $color-blue;
   outline-offset: -2px;
 }
@@ -52,91 +47,40 @@
 }
 
 .note-list__text {
-  margin: $space-xs 0 0;
+  margin: $space-2xs 0 0;
+  color: $color-text;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
 .note-list__tools {
   @include flex(row, wrap, flex-start, center);
-  gap: $space-lg;
+  gap: $space-xs;
   margin-top: $space-sm;
-}
-
-.note-list__text-button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: $color-label;
-  font: inherit;
-  font-weight: $font-weight-semibold;
-  cursor: pointer;
-  transition: color $duration-fast;
-
-  &:hover {
-    color: $color-link;
-  }
-}
-
-.note-list__text-button--danger:hover {
-  color: $color-error;
-}
-
-.note-list__empty {
-  margin: 0;
-  color: $color-label;
 }
 
 .note-list__form {
   display: grid;
   gap: $space-sm;
-  padding-top: $space-xs;
-}
-
-.note-list__input,
-.note-list__textarea {
-  width: 100%;
-  padding: $space-xs $space-sm;
-  border: 1px solid $color-field-line;
-  border-radius: $radius-button;
-  background: $color-field;
-  color: $color-ink;
-  font: inherit;
-  transition: border-color $duration-fast;
-
-  &:hover {
-    border-color: $color-field-line-hover;
-  }
-
-  &[aria-invalid='true'] {
-    border-color: $color-error;
-  }
-}
-
-.note-list__input {
-  min-height: $field-height;
-}
-
-.note-list__textarea {
-  min-height: $textarea-height;
-  max-height: $textarea-max-height;
-  line-height: $line-height-base;
-  resize: vertical;
 }
 
 .note-list__actions {
-  @include button-row;
-  gap: $space-sm;
+  @include flex(row, wrap, flex-end, center);
+  gap: $space-xs;
 }
 
 .note-list__error {
   margin: 0;
   color: $color-error;
   font-weight: $font-weight-semibold;
+
+  &:empty {
+    display: none;
+  }
 }
 
 /* #region RESPONSIVE */
-@include phone {
+@include narrow {
   .note-list__head {
     flex-wrap: wrap;
     gap: $space-2xs $space-md;

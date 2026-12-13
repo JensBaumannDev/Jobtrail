@@ -1,75 +1,132 @@
 @use 'src/styles/abstracts' as *;
 
-.status-distribution {
-  margin-top: $space-sm;
-  padding: $space-lg;
-  border-radius: $radius-surface;
-  background: $color-surface;
+$stage-colors: (
+  'notApplied': $color-stage-not-applied,
+  'awaiting': $color-stage-awaiting,
+  'interview': $color-stage-interview,
+  'offer': $color-stage-offer,
+);
+
+:host {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: $space-snug;
+  container-type: inline-size;
 }
 
-.status-distribution__head {
-  @include flex(row, wrap, space-between, baseline);
-  gap: $space-xs $space-md;
-  margin-bottom: $space-md;
-}
-
-.status-distribution__title {
+.status-distribution__flow {
+  display: flex;
+  gap: $space-snug;
   margin: 0;
-  color: $color-ink;
-  font-size: $font-size-base;
-  font-weight: $font-weight-bold;
-}
-
-.status-distribution__total {
-  margin: 0;
-  color: $color-label;
-}
-
-.status-distribution__bar {
-  @include flex(row, nowrap);
-  gap: $space-3xs;
-  height: $space-sm;
-  border-radius: $radius-pill;
-  background: $color-line;
-  overflow: clip;
-}
-
-.status-distribution__segment {
-  display: block;
-  min-width: $space-xs;
-  transition: flex-grow $duration-base $ease;
-}
-
-.status-distribution__legend {
-  @include flex(row, wrap);
-  gap: $space-xs $space-lg;
-  margin: $space-md 0 0;
   padding: 0;
   list-style: none;
+}
+
+.status-distribution__step {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.status-distribution__card {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  gap: $space-sm;
+  min-width: 0;
+  height: 100%;
+  padding: $space-md;
+  border-radius: $radius-stat;
+  background: $color-card;
+}
+
+.status-distribution__label {
   color: $color-label;
-}
-
-.status-distribution__item {
-  @include flex(row, nowrap, flex-start, center);
-  gap: $space-xs;
-}
-
-.status-distribution__dot {
-  width: $status-dot-size;
-  height: $status-dot-size;
-  border-radius: $radius-pill;
+  min-height: $two-lines;
+  line-height: $line-height-tight;
+  hyphens: auto;
 }
 
 .status-distribution__count {
   color: $color-ink;
-  font-weight: $font-weight-semibold;
+  font-size: $font-size-stat;
+  font-weight: $font-weight-bold;
   font-variant-numeric: tabular-nums;
+  letter-spacing: $letter-spacing-heading;
+  line-height: 1;
 }
 
-@each $name, $color in $status-chart-colors {
-  .status-distribution__segment--#{$name},
-  .status-distribution__dot--#{$name} {
+.status-distribution__card--empty .status-distribution__count {
+  color: $color-label;
+}
+
+.status-distribution__track {
+  display: block;
+  height: $status-step-bar-height;
+  border-radius: $radius-pill;
+  background: $color-surface;
+}
+
+.status-distribution__fill {
+  display: block;
+  height: 100%;
+  border-radius: $radius-pill;
+}
+
+.status-distribution__rejected {
+  @include flex(row, wrap, flex-start, baseline);
+  gap: $space-2xs $space-sm;
+  margin: 0;
+  padding: $space-sm $space-md;
+  border-radius: $radius-stat;
+  background: $color-card;
+}
+
+.status-distribution__dot {
+  flex: none;
+  align-self: center;
+  width: $status-dot-size;
+  height: $status-dot-size;
+  border-radius: $radius-pill;
+  background: $color-stage-rejected;
+}
+
+.status-distribution__rejected-count {
+  color: $color-ink;
+  font-weight: $font-weight-bold;
+}
+
+.status-distribution__parts {
+  color: $color-label;
+}
+
+@each $key, $color in $stage-colors {
+  .status-distribution__fill--#{$key} {
     background: $color;
   }
 }
 
+/* #region RESPONSIVE */
+@container (max-width: #{$breakpoint-status-flow}) {
+  .status-distribution__flow {
+    flex-direction: column;
+  }
+
+  .status-distribution__card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+
+  .status-distribution__label {
+    min-height: 0;
+  }
+
+  .status-distribution__count {
+    font-size: $font-size-stat-narrow;
+  }
+
+  .status-distribution__track {
+    grid-column: 1 / -1;
+  }
+}
+/* #endregion */

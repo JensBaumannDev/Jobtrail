@@ -1,4 +1,4 @@
-<form class="pdf-options" [formGroup]="form" novalidate>
+<form class="card pdf-options" [formGroup]="form" novalidate>
   <button
     class="pdf-options__toggle"
     type="button"
@@ -19,10 +19,10 @@
     id="pdf-options-settings"
     [class.pdf-options__settings--collapsed]="!settingsOpen()"
   >
-    <div class="pdf-options__field">
-      <label class="pdf-options__label" for="pdf-title">{{ 'pdfOptions.title' | translate }}</label>
+    <div class="field">
+      <label class="field__label" for="pdf-title">{{ 'pdfOptions.title' | translate }}</label>
       <input
-        class="pdf-options__input"
+        class="field__control"
         id="pdf-title"
         formControlName="title"
         autocomplete="off"
@@ -34,8 +34,8 @@
     <fieldset class="pdf-options__group" formGroupName="sections">
       <legend class="pdf-options__legend">{{ 'pdfOptions.sectionsLegend' | translate }}</legend>
       @for (section of sections; track section) {
-        <label class="pdf-options__check">
-          <input class="pdf-options__checkbox" type="checkbox" [formControlName]="section" />
+        <label class="check">
+          <input class="check__input" type="checkbox" [formControlName]="section" />
           {{ 'pdfOptions.sections.' + section | translate }}
         </label>
       }
@@ -44,8 +44,8 @@
     <fieldset class="pdf-options__group" formGroupName="columns">
       <legend class="pdf-options__legend">{{ 'pdfOptions.columnsLegend' | translate }}</legend>
       @for (column of columns; track column) {
-        <label class="pdf-options__check">
-          <input class="pdf-options__checkbox" type="checkbox" [formControlName]="column" />
+        <label class="check">
+          <input class="check__input" type="checkbox" [formControlName]="column" />
           {{ 'pdfOptions.columns.' + column | translate }}
         </label>
       }
@@ -54,16 +54,16 @@
     <fieldset class="pdf-options__group" formGroupName="statuses">
       <legend class="pdf-options__legend">{{ 'pdfOptions.statusesLegend' | translate }}</legend>
       @for (status of statuses; track status) {
-        <label class="pdf-options__check">
-          <input class="pdf-options__checkbox" type="checkbox" [formControlName]="status" />
-          <app-status-pill [status]="status" />
+        <label class="check">
+          <input class="check__input" type="checkbox" [formControlName]="status" />
+          <app-status-pill [status]="status" [plain]="true" />
         </label>
       }
     </fieldset>
 
-    <div class="pdf-options__field">
-      <label class="pdf-options__label" for="pdf-sort">{{ 'pdfOptions.sort' | translate }}</label>
-      <select class="pdf-options__input pdf-options__select" id="pdf-sort" formControlName="sort">
+    <div class="field">
+      <label class="field__label" for="pdf-sort">{{ 'pdfOptions.sort' | translate }}</label>
+      <select class="field__control field__control--select" id="pdf-sort" formControlName="sort">
         @for (sort of sorts; track sort) {
           <option [value]="sort">{{ 'pdfOptions.sorts.' + sort | translate }}</option>
         }
@@ -73,7 +73,13 @@
   </div>
 
   <div class="pdf-options__actions">
-    <button class="button button--primary" type="button" (click)="printRequested.emit()">{{ 'pdfOptions.download' | translate }}</button>
+    <button
+      class="button button--primary pdf-options__download"
+      type="button"
+      (click)="printRequested.emit()"
+    >
+      {{ 'pdfOptions.download' | translate }}
+    </button>
     <p class="pdf-options__count" role="status">
       {{ 'pdfOptions.count' | translate: { selected: selectedCount(), total: totalCount() } }}
     </p>

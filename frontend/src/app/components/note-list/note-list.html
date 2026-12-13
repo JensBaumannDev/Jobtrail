@@ -1,6 +1,18 @@
 @let company = application().company;
 
-<h4 class="note-list__heading" tabindex="-1" [id]="idPrefix + '-heading'">{{ 'notes.heading' | translate }}</h4>
+<div class="entry__section-head">
+  <h4 class="entry__section-title" tabindex="-1" [id]="idPrefix + '-heading'">
+    {{ 'notes.heading' | translate }}
+  </h4>
+  @if (!adding() && editingId() === null) {
+    <button class="text-button" type="button" [id]="idPrefix + '-add'" (click)="startAdd()">
+      <svg class="text-button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      {{ 'notes.add' | translate }}<span class="visually-hidden">: {{ company }}</span>
+    </button>
+  }
+</div>
 
 @if (notes().length) {
   <ul class="note-list__items" [attr.aria-labelledby]="idPrefix + '-heading'">
@@ -19,7 +31,7 @@
           }
           <div class="note-list__tools">
             <button
-              class="note-list__text-button"
+              class="button button--secondary button--small"
               type="button"
               [id]="editButtonId(note.id)"
               (click)="startEdit(note)"
@@ -27,7 +39,7 @@
               {{ 'common.edit' | translate }}<span class="visually-hidden">: {{ noteName }}</span>
             </button>
             <button
-              class="note-list__text-button note-list__text-button--danger"
+              class="button button--secondary button--small button--danger"
               type="button"
               (click)="remove(note)"
             >
@@ -39,10 +51,10 @@
     }
   </ul>
 } @else {
-  <p class="note-list__empty">{{ 'notes.empty' | translate: { company } }}</p>
+  <p class="entry__note entry__note--empty">{{ 'notes.empty' | translate: { company } }}</p>
 }
 
-@if (editingId() === null) {
+@if (adding()) {
   <ng-container [ngTemplateOutlet]="noteForm" />
 }
 
@@ -60,7 +72,7 @@
       {{ 'notes.titleLabel' | translate: { company } }}
     </label>
     <input
-      class="note-list__input"
+      class="field__control"
       type="text"
       autocomplete="off"
       maxlength="120"
@@ -74,7 +86,7 @@
       {{ 'notes.textLabel' | translate: { company } }}
     </label>
     <textarea
-      class="note-list__textarea"
+      class="field__control field__control--textarea"
       rows="3"
       maxlength="5000"
       formControlName="text"
@@ -84,14 +96,12 @@
       [attr.aria-describedby]="hasError ? idPrefix + '-error' : null"
     ></textarea>
     <div class="note-list__actions">
-      <button class="button button--primary" type="submit" [disabled]="saving()">
+      <button class="button button--primary button--small" type="submit" [disabled]="saving()">
         {{ (editingId() === null ? 'notes.save' : 'notes.saveChanges') | translate }}
       </button>
-      @if (editingId() !== null) {
-        <button class="button button--secondary" type="button" (click)="cancelEdit()">
-          {{ 'common.cancel' | translate }}
-        </button>
-      }
+      <button class="button button--secondary button--small" type="button" (click)="cancelEdit()">
+        {{ 'common.cancel' | translate }}
+      </button>
     </div>
     <p class="note-list__error" role="alert" [id]="idPrefix + '-error'">
       @if (errorKey(); as key) {

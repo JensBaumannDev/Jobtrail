@@ -1,37 +1,105 @@
 <app-page-hero
-  [eyebrow]="'watchlist.eyebrow' | translate"
-  [title]="'watchlist.title' | translate" [subtitle]="'watchlist.subtitle' | translate" />
+  area="watchlist"
+  [title]="'watchlist.title' | translate"
+  [subtitle]="'watchlist.subtitle' | translate"
+  [lead]="'watchlist.lead' | translate"
+>
+  <div
+    class="watchlist__filters"
+    role="search"
+    [attr.aria-label]="'watchlist.filterLabel' | translate"
+  >
+    <label class="search-field">
+      <svg class="search-field__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <span class="visually-hidden">{{ 'watchlist.searchLabel' | translate }}</span>
+      <input
+        class="search-field__input"
+        type="search"
+        maxlength="120"
+        autocomplete="off"
+        [value]="query()"
+        [placeholder]="'watchlist.searchPlaceholder' | translate"
+        (input)="search($event)"
+      />
+    </label>
+    <div class="chips">
+      @for (chip of chips(); track chip.value) {
+        <button
+          class="chip"
+          type="button"
+          [attr.aria-pressed]="plan() === chip.value"
+          (click)="plan.set(chip.value)"
+        >
+          {{ chip.labelKey | translate }} <span class="chip__count">{{ chip.count }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</app-page-hero>
 
-<section class="watchlist container" [attr.aria-label]="'watchlist.sectionLabel' | translate">
-  <div class="watchlist__layout">
-    <app-watchlist-form
-      class="watchlist__form"
-      [item]="editing()"
-      (saved)="stopEditing()"
-      (cancelled)="stopEditing()"
-    />
-
-    <div class="watchlist__main">
-      <h2 class="visually-hidden" [id]="headingId" tabindex="-1">
-        {{ 'watchlist.listHeading' | translate }}
-      </h2>
-      @switch (loadState()) {
-        @case ('loading') {
-          <p class="watchlist__state" role="status">{{ 'watchlist.loading' | translate }}</p>
-        }
-        @case ('error') {
-          <p class="watchlist__state watchlist__state--error" role="alert">
-            {{ 'common.loadError' | translate }}
+<section class="surface watchlist" [attr.aria-labelledby]="headingId">
+  <div class="surface__inner">
+    <h2 class="visually-hidden" [id]="headingId" tabindex="-1">
+      {{ 'watchlist.listHeading' | translate }}
+    </h2>
+    @switch (loadState()) {
+      @case ('loading') {
+        <p class="surface__message" role="status">{{ 'watchlist.loading' | translate }}</p>
+      }
+      @case ('error') {
+        <p class="surface__message surface__message--error" role="alert">
+          {{ 'common.loadError' | translate }}
+        </p>
+      }
+      @default {
+        <div class="toolbar">
+          <p class="toolbar__count" #count>
+            <span class="toolbar__count-value">{{ filteredItems().length }}</span>
+            {{
+              (filteredItems().length === 1 ? 'watchlist.countOne' : 'watchlist.countMany')
+                | translate
+            }}
           </p>
+          <div class="toolbar__actions">
+            <button
+              class="button button--primary button--small"
+              type="button"
+              [attr.aria-expanded]="adding()"
+              [attr.aria-controls]="adding() ? 'watch-add-panel' : null"
+              (click)="openForm($event)"
+            >
+              {{ 'watchForm.createTitle' | translate }}
+            </button>
+          </div>
+        </div>
+
+        @if (adding()) {
+          <div id="watch-add-panel">
+            <app-watchlist-form (saved)="formSaved($event)" (cancelled)="formCancelled()" />
+          </div>
         }
-        @default {
-          <app-watchlist-list
-            [editingId]="editing()?.id ?? null"
-            (edit)="startEditing($event)"
-            (removed)="handleRemoved($event)"
+
+        @if (items().length === 0) {
+          <p class="entry__empty">{{ 'watchlist.empty' | translate }}</p>
+        } @else {
+          <div class="entry-columns watchlist__columns" aria-hidden="true">
+            <span>{{ 'list.columnCompany' | translate }}</span>
+            <span>{{ 'watchForm.note' | translate }}</span>
+            <span>{{ 'watchForm.plan' | translate }}</span>
+            <span></span>
+          </div>
+          <app-watchlist-list [items]="pageItems()" />
+          <app-pager
+            [total]="filteredItems().length"
+            [label]="'watchlist.pagerLabel' | translate"
+            [page]="page()"
+            (pageChange)="goToPage($event)"
           />
         }
       }
-    </div>
+    }
   </div>
 </section>

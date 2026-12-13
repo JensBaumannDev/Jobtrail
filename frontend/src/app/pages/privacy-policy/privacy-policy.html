@@ -1,7 +1,7 @@
 <app-page-hero [title]="'privacy.title' | translate" [subtitle]="'privacy.date' | translate" />
 
-<div class="container">
-  <article class="privacy-policy">
+<div class="surface">
+  <article class="card privacy-policy">
     @for (section of sections; track section.titleKey) {
       <section class="privacy-policy__section">
         <h2 class="privacy-policy__title">{{ section.titleKey | translate }}</h2>

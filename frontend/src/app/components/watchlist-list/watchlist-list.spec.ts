@@ -20,18 +20,27 @@ const ITEM: WatchItem = {
   updated_at: '2026-11-01T10:00:00Z',
 };
 
+function providersFor(error: HttpErrorResponse, show: () => void) {
+  return [
+    provideRouter([]),
+    provideTranslateService(),
+    {
+      provide: WatchlistService,
+      useValue: { watchItems: signal([ITEM]), convert: () => Promise.reject(error) },
+    },
+    { provide: ToastService, useValue: { show } },
+  ];
+}
+
 async function convertWith(error: HttpErrorResponse) {
   const show = vi.fn();
   TestBed.configureTestingModule({
     imports: [WatchlistList],
-    providers: [
-      provideRouter([]),
-      provideTranslateService(),
-      { provide: WatchlistService, useValue: { watchItems: signal([ITEM]), convert: () => Promise.reject(error) } },
-      { provide: ToastService, useValue: { show } },
-    ],
+    providers: providersFor(error, show),
   });
-  await TestBed.createComponent(WatchlistList).componentInstance.convert(ITEM);
+  const fixture = TestBed.createComponent(WatchlistList);
+  fixture.componentRef.setInput('items', [ITEM]);
+  await fixture.componentInstance.convert(ITEM);
   return show;
 }
 

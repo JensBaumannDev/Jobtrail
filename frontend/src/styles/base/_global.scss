@@ -3,15 +3,7 @@
 :root {
   color-scheme: light;
 
-  @each $name, $value in $theme-light {
-    --color-#{$name}: #{$value};
-  }
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-
-  @each $name, $value in $theme-dark {
+  @each $name, $value in $palette {
     --color-#{$name}: #{$value};
   }
 }

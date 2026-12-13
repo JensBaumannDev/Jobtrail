@@ -1,53 +1,60 @@
 @use 'src/styles/abstracts' as *;
 
+:host {
+  display: grid;
+  container-type: inline-size;
+}
+
 .application-summary {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: $space-sm;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-snug;
   margin: 0;
 }
 
 .application-summary__stat {
   display: grid;
+  align-content: center;
   gap: $space-2xs;
   padding: $space-lg;
-  border-radius: $radius-surface;
-  background: $color-surface;
+  border-radius: $radius-stat;
+  background: $color-card;
 }
 
 .application-summary__label {
   color: $color-label;
-  font-weight: $font-weight-semibold;
 }
 
 .application-summary__value {
   margin: 0;
   color: $color-ink;
-  font-size: $font-size-title;
+  font-size: $font-size-stat;
   font-weight: $font-weight-bold;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-  line-height: $line-height-heading;
+  letter-spacing: $letter-spacing-heading;
+  line-height: 1;
+}
+
+.application-summary__stat--due .application-summary__value {
+  color: $color-error;
 }
 
 .application-summary__unit {
   margin-left: $space-2xs;
   color: $color-label;
-  font-size: $font-size-base;
+  font-size: $font-size-medium;
   font-weight: $font-weight-semibold;
   letter-spacing: 0;
 }
 
 /* #region RESPONSIVE */
-@include below-tablet {
-  .application-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@include small {
+@container (max-width: #{$breakpoint-stats}) {
   .application-summary {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .application-summary__value {
+    font-size: $font-size-stat-narrow;
   }
 }
 /* #endregion */
