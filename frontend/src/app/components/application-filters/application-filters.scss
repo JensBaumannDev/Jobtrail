@@ -1,37 +1,18 @@
-@use 'sass:list';
 @use 'src/styles/abstracts' as *;
 
-.application-filters {
-  @include flex(row, nowrap, flex-start, center);
-  gap: $space-xs;
+:host {
+  display: block;
   width: 100%;
 }
 
-$chevron-space: calc(#{$space-md} + #{$icon-size-small} + #{$space-xs});
-
-.application-filters__search,
-.application-filters__status {
-  min-width: 0;
-  min-height: $field-height;
-  border: 1px solid $color-field-line;
-  border-radius: $radius-button;
-  background-color: $color-field;
-  color: $color-ink;
-
-  &:hover {
-    border-color: $color-field-line-hover;
-  }
-}
-
-.application-filters__search {
-  flex: 2 1 0;
-  padding: 0 $space-md;
-  font: inherit;
+.application-filters {
+  @include flex(column, nowrap, flex-start, center);
+  gap: $page-hero-gap;
 }
 
 .application-filters__status {
-  position: relative;
-  flex: 1 1 0;
+  display: inline-flex;
+  border-radius: $radius-pill;
 
   &:has(:focus-visible) {
     @include focus-ring;
@@ -39,100 +20,27 @@ $chevron-space: calc(#{$space-md} + #{$icon-size-small} + #{$space-xs});
 }
 
 .application-filters__status-select {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: calc(#{$field-height} - 2px);
-  overflow: clip;
-  overflow-clip-margin: content-box;
-  white-space: nowrap;
-  padding: 0 $chevron-space 0 $space-md;
+  min-height: $button-height-small;
   border: 0;
-  border-radius: inherit;
-  background: none;
-  color: inherit;
+  border-radius: $radius-pill;
+  background-color: $chip-background;
+  color: $color-ink;
   font: inherit;
   font-weight: $font-weight-semibold;
-  cursor: pointer;
 
-  @include styled-select-picker;
+  @include styled-select-field($space-md);
 
   &:focus-visible {
     outline: none;
   }
 }
 
+.application-filters__status--active .application-filters__status-select {
+  background-color: $color-blue;
+  background-image: chevron-icon($color-white);
+  color: $color-white;
+}
+
 .application-filters__option {
-  @include styled-select-option;
+  color: $color-ink;
 }
-
-.application-filters__option--status {
-  @include status-dot-before;
-}
-
-.application-filters__chevron {
-  position: absolute;
-  top: 50%;
-  right: $space-md;
-  width: $icon-size-small;
-  height: $icon-size-small;
-  color: $color-label;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.application-filters__chip {
-  flex: none;
-  min-height: $field-height;
-  padding: 0 $space-md;
-  border: 1px solid $color-line;
-  border-radius: $radius-button;
-  background: $color-background;
-  color: $color-label;
-  font: inherit;
-  font-weight: $font-weight-semibold;
-  cursor: pointer;
-  transition:
-    background-color $duration-fast,
-    color $duration-fast;
-
-  &:hover {
-    color: $color-ink;
-  }
-
-  &[aria-pressed='true'] {
-    border-color: $color-ink;
-    background: $color-ink;
-    color: $color-background;
-  }
-}
-
-@each $name, $colors in $status-colors {
-  .application-filters__status--#{$name} {
-    border-color: transparent;
-    background-color: list.nth($colors, 1);
-  }
-}
-
-@each $name, $color in $status-chart-colors {
-  .application-filters__option--#{$name} {
-    --status-dot-color: #{$color};
-  }
-}
-
-/* #region RESPONSIVE */
-@include phone {
-  .application-filters {
-    flex-wrap: wrap;
-  }
-
-  .application-filters__search,
-  .application-filters__status {
-    flex: 1 1 100%;
-  }
-
-  .application-filters__chip {
-    flex: 1 1 0;
-  }
-}
-/* #endregion */

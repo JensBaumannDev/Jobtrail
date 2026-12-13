@@ -1,7 +1,7 @@
 <section class="page-hero">
-  <div class="page-hero__inner container">
-    @if (eyebrow()) {
-      <p class="page-hero__eyebrow">{{ eyebrow() }}</p>
+  <div class="page-hero__inner">
+    @if (area(); as current) {
+      <app-area-icon [area]="current" />
     }
     <h1 class="page-hero__title">
       <span class="page-hero__title-line">{{ title() }}</span>

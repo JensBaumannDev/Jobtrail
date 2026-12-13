@@ -1,17 +1,38 @@
 @use 'sass:list';
+@use 'sass:map';
 @use 'src/styles/abstracts' as *;
 
 .status-pill {
-  display: inline-block;
-  padding: $space-2xs $space-xs;
-  border-radius: $radius-small;
+  @include flex(row, nowrap, flex-start, center);
+  display: inline-flex;
+  gap: $space-xs;
+  min-height: $status-pill-height;
+  padding: 0 $space-md;
+  border-radius: $radius-pill;
+  background: var(--status-background);
+  color: $color-ink;
   font-weight: $font-weight-semibold;
-  line-height: 1.3;
+  line-height: $line-height-tight;
+}
+
+.status-pill--plain {
+  align-items: baseline;
+  min-height: 0;
+  padding: 0;
+  background: none;
+}
+
+.status-pill__dot {
+  width: $status-dot-size;
+  height: $status-dot-size;
+  flex: none;
+  border-radius: $radius-pill;
+  background: var(--status-dot);
 }
 
 @each $name, $colors in $status-colors {
   .status-pill--#{$name} {
-    background: list.nth($colors, 1);
-    color: list.nth($colors, 2);
+    --status-background: #{list.nth($colors, 1)};
+    --status-dot: #{map.get($status-chart-colors, $name)};
   }
 }

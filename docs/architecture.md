@@ -106,11 +106,13 @@ Guests can't change a password or open the admin.
 
 - Standalone components, signals, OnPush change detection, lazy-loaded routes
 - One service per resource for API access
-- Pages: login, applications, watchlist, PDF overview
+- Pages: dashboard (start page), login, applications, watchlist, PDF overview, imprint, privacy policy and a 404 page
+- Lists show at most 10 entries per page; entries open as cards with their details and notes
+- One light design with a single palette in `_variables.scss`, no dark mode (ADR 0015)
 - Summary figures, filters and sorting are computed in the browser from the loaded list
 - All texts in German and English
 - PDF through the browser's print dialog with its own print stylesheet. Page numbers sit in `@page` margin boxes, which also hide the browser's own header and footer. The preview shows the whole A4 page scaled down to the available width
-- Guests see a yellow demo notice under the navigation with the time their data is deleted
+- Guests see a blue demo notice under the navigation with the time their data is deleted
 - Installable as a PWA. The Angular service worker caches only the app shell (HTML, JavaScript, CSS, fonts, translations, icons) and never API responses (ADR 0013). It is only active in the production build
 - Without a connection a yellow notice under the navigation says that data can't be loaded or saved
 - A `429` in a form names the demo limit that is reached. On the guest login a `429` says too many guest logins came from the network, a `503` says the demo is busy

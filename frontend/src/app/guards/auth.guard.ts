@@ -9,5 +9,5 @@ export const authGuard: CanActivateFn = () => {
 
 export const loginGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
-  return !auth.isAuthenticated() || inject(Router).createUrlTree(['/applications']);
+  return !auth.isAuthenticated() || inject(Router).createUrlTree(['/']);
 };

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -8,9 +8,14 @@ import {
   StatusFilterCounts,
 } from '../../core/application-filters';
 import { APPLICATION_STATUSES } from '../../models/application.model';
-import { statusModifier } from '../status-pill/status-pill';
 
 export const SEARCH_MAX_LENGTH = 120;
+
+export interface ChipCounts {
+  all: number;
+  remote: number;
+  followUp: number;
+}
 
 @Component({
   selector: 'app-application-filters',
@@ -22,17 +27,12 @@ export const SEARCH_MAX_LENGTH = 120;
 export class ApplicationFilters {
   readonly filters = model.required<ApplicationFilterState>();
   readonly counts = input.required<StatusFilterCounts>();
+  readonly chipCounts = input.required<ChipCounts>();
 
   protected readonly statuses = APPLICATION_STATUSES;
-  protected readonly statusModifier = statusModifier;
   protected readonly searchMaxLength = SEARCH_MAX_LENGTH;
   protected readonly search = new FormControl('', { nonNullable: true });
   protected readonly status = new FormControl<StatusFilter>('all', { nonNullable: true });
-
-  protected readonly statusClass = computed(() => {
-    const status = this.filters().status;
-    return status === 'all' ? '' : `application-filters__status--${statusModifier(status)}`;
-  });
 
   constructor() {
     this.search.valueChanges
@@ -41,6 +41,10 @@ export class ApplicationFilters {
     this.status.valueChanges
       .pipe(takeUntilDestroyed())
       .subscribe((status) => this.filters.update((filters) => ({ ...filters, status })));
+  }
+
+  protected showAll(): void {
+    this.filters.update((filters) => ({ ...filters, remoteOnly: false, followUpOnly: false }));
   }
 
   protected toggleRemote(): void {

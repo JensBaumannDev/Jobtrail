@@ -1,6 +1,6 @@
 <dl class="application-summary">
   @for (stat of stats(); track stat.labelKey) {
-    <div class="application-summary__stat">
+    <div class="application-summary__stat" [class.application-summary__stat--due]="stat.highlight">
       <dt class="application-summary__label">{{ stat.labelKey | translate }}</dt>
       <dd class="application-summary__value">
         {{ stat.value }}

@@ -1,11 +1,58 @@
 <footer class="footer">
-  <div class="footer__inner container">
-    <p class="footer__copyright">© {{ year }} Jens Baumann</p>
-    <nav [attr.aria-label]="'footer.label' | translate">
-      <ul class="footer__links">
-        <li><a class="footer__link" routerLink="/imprint">{{ 'footer.imprint' | translate }}</a></li>
-        <li><a class="footer__link" routerLink="/privacy">{{ 'footer.privacy' | translate }}</a></li>
+  <nav class="footer__columns" [attr.aria-label]="'footer.label' | translate">
+    @if (isAuthenticated()) {
+      <div class="footer__column">
+        <h2 class="footer__heading">{{ 'footer.areas' | translate }}</h2>
+        <ul class="footer__list">
+          <li>
+            <a class="footer__link" routerLink="/">{{ 'nav.dashboard' | translate }}</a>
+          </li>
+          <li>
+            <a class="footer__link" routerLink="/applications">{{
+              'nav.applications' | translate
+            }}</a>
+          </li>
+          <li>
+            <a class="footer__link" routerLink="/watchlist">{{ 'nav.watchlist' | translate }}</a>
+          </li>
+          <li>
+            <a class="footer__link" routerLink="/pdf">{{ 'nav.pdf' | translate }}</a>
+          </li>
+        </ul>
+      </div>
+    }
+    <div class="footer__column">
+      <h2 class="footer__heading">{{ 'footer.account' | translate }}</h2>
+      <ul class="footer__list">
+        @if (isAuthenticated()) {
+          <li>
+            <button class="footer__link" type="button" [disabled]="busy()" (click)="logout()">
+              {{ 'nav.logout' | translate }}
+            </button>
+          </li>
+        } @else {
+          <li>
+            <a class="footer__link" routerLink="/login">{{ 'nav.login' | translate }}</a>
+          </li>
+          <li>
+            <button class="footer__link" type="button" [disabled]="busy()" (click)="loginAsGuest()">
+              {{ 'login.guestButton' | translate }}
+            </button>
+          </li>
+        }
       </ul>
-    </nav>
-  </div>
+    </div>
+    <div class="footer__column">
+      <h2 class="footer__heading">{{ 'footer.about' | translate }}</h2>
+      <ul class="footer__list">
+        <li>
+          <a class="footer__link" routerLink="/imprint">{{ 'footer.imprint' | translate }}</a>
+        </li>
+        <li>
+          <a class="footer__link" routerLink="/privacy">{{ 'footer.privacy' | translate }}</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <p class="footer__copyright">© {{ year }} Jens Baumann</p>
 </footer>

@@ -11,17 +11,9 @@ import {
   signal,
 } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { daysUntilNextStep, isFollowUpDue } from '../../core/application-stats';
-import {
-  SortDirection,
-  SortKey,
-  SortState,
-  UNSORTED,
-  sortApplications,
-  toggleSort,
-} from '../../core/application-sort';
+import { isFollowUpDue } from '../../core/application-stats';
 import { daysBetween, parseIsoDate } from '../../core/dates';
-import { safeHttpUrl } from '../../core/url';
+import { nextStepTiming } from '../../core/next-step';
 import {
   APPLICATION_STATUSES,
   Application,
@@ -34,55 +26,18 @@ import { ApplicationDetails } from '../application-details/application-details';
 import { ApplicationForm } from '../application-form/application-form';
 import { statusModifier } from '../status-pill/status-pill';
 
-type DateChipKind = 'overdue' | 'today' | 'tomorrow' | 'soon' | 'later';
-
-interface DateChip {
-  kind: DateChipKind;
-  label: string;
-}
-
 interface ApplicationRow {
   application: Application;
-  websiteUrl: string | null;
-  followUpDue: boolean;
-  dateChip: DateChip | null;
-  appliedKey: string;
-  appliedDate: string;
-  appliedDays: number;
+  initial: string;
+  whenKey: string;
+  whenParams: Record<string, string | number>;
+  due: boolean;
   statusModifier: string;
 }
 
-interface SortColumn {
-  key: SortKey;
-  labelKey: string;
-  active: boolean;
-  direction: SortState['direction'];
+export function applicationToggleId(id: number): string {
+  return `application-toggle-${id}`;
 }
-
-const SORT_COLUMNS: readonly { key: SortKey; labelKey: string }[] = [
-  { key: 'company', labelKey: 'list.columnCompany' },
-  { key: 'location', labelKey: 'list.columnLocation' },
-  { key: 'next', labelKey: 'list.columnNext' },
-  { key: 'status', labelKey: 'list.columnStatus' },
-];
-
-interface SortOption {
-  value: string;
-  labelKey: string;
-  directionKey: string;
-}
-
-const SORT_DIRECTIONS: readonly SortDirection[] = ['ascending', 'descending'];
-
-const SORT_OPTIONS: readonly SortOption[] = SORT_COLUMNS.flatMap((column) =>
-  SORT_DIRECTIONS.map((direction) => ({
-    value: `${column.key}:${direction}`,
-    labelKey: column.labelKey,
-    directionKey: `list.${direction}`,
-  })),
-);
-
-const SOON_WITHIN_DAYS = 7;
 
 @Component({
   selector: 'app-application-list',
@@ -105,24 +60,9 @@ export class ApplicationList {
 
   protected readonly statuses = APPLICATION_STATUSES;
   protected readonly statusModifier = statusModifier;
-  protected readonly sortOptions = SORT_OPTIONS;
-  protected readonly sort = signal<SortState>(UNSORTED);
+  protected readonly toggleId = applicationToggleId;
   protected readonly expandedIds = signal<ReadonlySet<number>>(new Set());
   protected readonly editingId = signal<number | null>(null);
-
-  protected readonly columns = computed<SortColumn[]>(() => {
-    const sort = this.sort();
-    return SORT_COLUMNS.map((column) => ({
-      ...column,
-      active: sort.key === column.key,
-      direction: sort.direction,
-    }));
-  });
-
-  protected readonly sortValue = computed(() => {
-    const sort = this.sort();
-    return sort.key ? `${sort.key}:${sort.direction}` : '';
-  });
 
   private readonly formats = computed(() => {
     const locale = this.language.current() === 'en' ? 'en-GB' : 'de-DE';
@@ -133,21 +73,14 @@ export class ApplicationList {
   });
 
   protected readonly rows = computed<ApplicationRow[]>(() =>
-    sortApplications(this.applications(), this.sort(), this.today()).map((application) =>
-      this.toRow(application),
-    ),
+    this.applications().map((application) => this.toRow(application)),
   );
 
-  protected sortBy(key: SortKey): void {
-    this.sort.update((sort) => toggleSort(sort, key));
-  }
-
-  protected chooseSort(event: Event): void {
-    const value = event.target instanceof HTMLSelectElement ? event.target.value : '';
-    const [key, direction] = value.split(':');
-    const column = SORT_COLUMNS.find((candidate) => candidate.key === key);
-    const chosenDirection = SORT_DIRECTIONS.find((candidate) => candidate === direction);
-    this.sort.set(column && chosenDirection ? { key: column.key, direction: chosenDirection } : UNSORTED);
+  protected toggleFromHead(event: Event, id: number): void {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target?.closest('.application-list__state')) {
+      this.toggleDetails(id);
+    }
   }
 
   protected toggleDetails(id: number): void {
@@ -204,43 +137,40 @@ export class ApplicationList {
   }
 
   private toRow(application: Application): ApplicationRow {
-    const appliedOn = application.applied_on;
-    const appliedDays = appliedOn ? daysBetween(appliedOn, this.today()) : 0;
     return {
       application,
-      websiteUrl: safeHttpUrl(application.website),
-      followUpDue: isFollowUpDue(application, this.today()),
-      dateChip: this.dateChip(application),
-      appliedKey: this.appliedKey(appliedOn, appliedDays),
-      appliedDate: appliedOn ? this.formats().short.format(parseIsoDate(appliedOn)) : '',
-      appliedDays,
+      initial: application.company.trim().charAt(0).toUpperCase(),
+      ...this.when(application),
       statusModifier: statusModifier(application.status),
     };
   }
 
-  private dateChip(application: Application): DateChip | null {
-    const days = daysUntilNextStep(application, this.today());
-    if (days === null || !application.next_step_on) {
-      return null;
+  private when(application: Application): Pick<ApplicationRow, 'whenKey' | 'whenParams' | 'due'> {
+    const timing = nextStepTiming(application, this.today());
+    if (timing) {
+      const date = this.formats().weekday.format(parseIsoDate(timing.date));
+      return {
+        whenKey: `list.date.${timing.kind}`,
+        whenParams: { date },
+        due: timing.kind === 'overdue',
+      };
     }
-    const label = this.formats().weekday.format(parseIsoDate(application.next_step_on));
-    return { kind: this.dateChipKind(days), label };
+    if (isFollowUpDue(application, this.today())) {
+      return { whenKey: 'list.followUpDue', whenParams: {}, due: true };
+    }
+    return { ...this.applied(application.applied_on), due: false };
   }
 
-  private dateChipKind(days: number): DateChipKind {
-    if (days < 0) {
-      return 'overdue';
-    }
-    if (days <= 1) {
-      return days === 0 ? 'today' : 'tomorrow';
-    }
-    return days <= SOON_WITHIN_DAYS ? 'soon' : 'later';
-  }
-
-  private appliedKey(appliedOn: string | null, days: number): string {
+  private applied(appliedOn: string | null): Pick<ApplicationRow, 'whenKey' | 'whenParams'> {
     if (!appliedOn) {
-      return 'list.notApplied';
+      return { whenKey: 'list.notApplied', whenParams: {} };
     }
+    const days = daysBetween(appliedOn, this.today());
+    const date = this.formats().short.format(parseIsoDate(appliedOn));
+    return { whenKey: this.appliedKey(days), whenParams: { date, days } };
+  }
+
+  private appliedKey(days: number): string {
     if (days < 0) {
       return 'list.appliedPlanned';
     }

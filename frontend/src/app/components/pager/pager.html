@@ -1,0 +1,42 @@
+@if (pages().length > 1) {
+  <nav class="pager" [attr.aria-label]="label()">
+    <p class="pager__info">
+      {{ 'pager.range' | translate: { from: from(), to: to(), total: total() } }}
+    </p>
+    <div class="pager__nav">
+      <button
+        class="pager__button pager__button--step"
+        type="button"
+        [disabled]="current() === 1"
+        [attr.aria-label]="'pager.previous' | translate"
+        (click)="go(current() - 1)"
+      >
+        <svg class="pager__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="m15 6-6 6 6 6" />
+        </svg>
+      </button>
+      @for (number of pages(); track number) {
+        <button
+          class="pager__button"
+          type="button"
+          [attr.aria-current]="number === current() ? 'page' : null"
+          [attr.aria-label]="'pager.page' | translate: { page: number }"
+          (click)="go(number)"
+        >
+          {{ number }}
+        </button>
+      }
+      <button
+        class="pager__button pager__button--step"
+        type="button"
+        [disabled]="current() === pages().length"
+        [attr.aria-label]="'pager.next' | translate"
+        (click)="go(current() + 1)"
+      >
+        <svg class="pager__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+}

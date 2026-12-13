@@ -1,66 +1,71 @@
 <header class="navigation">
-  <div class="navigation__bar container">
-    <a class="navigation__brand" routerLink="/applications">Jobtrail</a>
+  <div class="navigation__bar">
+    <a class="navigation__brand" routerLink="/">
+      <app-logo class="navigation__logo" />
+      <span>Job<span class="navigation__brand-accent">trail</span></span>
+    </a>
 
     @if (isAuthenticated()) {
-      <button
-        #menuButton
-        class="navigation__menu-button"
-        type="button"
-        aria-controls="navigation-menu"
-        [attr.aria-expanded]="menuOpen()"
-        [attr.aria-label]="(menuOpen() ? 'nav.closeMenu' : 'nav.openMenu') | translate"
-        (click)="toggleMenu()"
-      >
-        @if (menuOpen()) {
-          <svg class="navigation__menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        } @else {
-          <svg class="navigation__menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        }
-      </button>
-
-      <div id="navigation-menu" class="navigation__menu" [class.navigation__menu--open]="menuOpen()">
-        <nav class="navigation__links" [attr.aria-label]="'nav.label' | translate">
-          <ul class="navigation__list">
-            @for (link of links; track link.path) {
-              <li>
-                <a
-                  class="navigation__link"
-                  routerLinkActive="navigation__link--active"
-                  ariaCurrentWhenActive="page"
-                  [routerLink]="link.path"
-                >
-                  {{ link.labelKey | translate }}
-                </a>
-              </li>
-            }
-          </ul>
-        </nav>
-        <div class="navigation__actions">
-          <app-language-switch />
-          <button
-            class="button button--secondary navigation__button"
-            type="button"
-            [disabled]="loggingOut()"
-            (click)="logout()"
+      <nav class="navigation__links" [attr.aria-label]="'nav.label' | translate">
+        <ul class="navigation__list">
+          @for (link of links; track link.path) {
+            <li>
+              <a
+                class="navigation__link"
+                routerLinkActive="navigation__link--active"
+                [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+                ariaCurrentWhenActive="page"
+                [routerLink]="link.path"
+              >
+                {{ link.labelKey | translate }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+      <div class="navigation__end">
+        <app-language-switch />
+        <button
+          class="button button--secondary button--small navigation__logout"
+          type="button"
+          [disabled]="loggingOut()"
+          (click)="logout()"
+        >
+          {{ 'nav.logout' | translate }}
+        </button>
+        <button
+          #menuButton
+          class="navigation__menu-button"
+          type="button"
+          aria-controls="navigation-menu"
+          [attr.aria-expanded]="menuOpen()"
+          [attr.aria-label]="(menuOpen() ? 'nav.closeMenu' : 'nav.openMenu') | translate"
+          (click)="toggleMenu()"
+        >
+          <svg
+            class="navigation__menu-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
           >
-            {{ 'nav.logout' | translate }}
-          </button>
-        </div>
+            @if (menuOpen()) {
+              <path d="M6 6l12 12M18 6L6 18" />
+            } @else {
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            }
+          </svg>
+        </button>
       </div>
-      <app-theme-toggle class="navigation__theme" />
     } @else {
-      <div class="navigation__guest-actions">
-        <app-theme-toggle />
+      <div class="navigation__end navigation__end--guest">
         <app-language-switch />
         <a
-          class="button button--secondary navigation__button"
+          class="button button--secondary button--small"
           routerLink="/login"
-          routerLinkActive="navigation__button--current"
+          routerLinkActive="navigation__login--current"
         >
           {{ 'nav.login' | translate }}
         </a>
@@ -68,10 +73,57 @@
     }
   </div>
 
+  @if (isAuthenticated() && menuOpen()) {
+    <div id="navigation-menu" class="navigation__menu">
+      <nav [attr.aria-label]="'nav.label' | translate">
+        <ul class="navigation__menu-list">
+          @for (link of links; track link.path) {
+            <li>
+              <a
+                class="navigation__menu-link"
+                routerLinkActive="navigation__menu-link--active"
+                [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+                ariaCurrentWhenActive="page"
+                [routerLink]="link.path"
+              >
+                {{ link.labelKey | translate }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+      <button
+        class="button button--secondary button--small navigation__menu-logout"
+        type="button"
+        [disabled]="loggingOut()"
+        (click)="logout()"
+      >
+        {{ 'nav.logout' | translate }}
+      </button>
+    </div>
+  }
+
   @if (currentUser()?.expires_at; as expiresAt) {
     <p class="navigation__guest-notice">
-      <span class="container navigation__guest-text">
-        {{ 'nav.guestNotice' | translate: { time: (expiresAt | date: 'shortTime' : undefined : locale()) } }}
+      <svg
+        class="navigation__guest-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+      <span>
+        <strong>{{ 'nav.guestLabel' | translate }}</strong>
+        {{
+          'nav.guestNotice'
+            | translate: { time: (expiresAt | date: 'shortTime' : undefined : locale()) }
+        }}
       </span>
     </p>
   }

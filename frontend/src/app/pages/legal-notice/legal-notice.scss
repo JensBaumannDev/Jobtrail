@@ -9,6 +9,7 @@
   gap: $space-xl;
   max-width: $text-width;
   margin-inline: auto;
+  padding: $tile-padding;
 }
 
 .legal-notice__section {
@@ -19,7 +20,7 @@
 .legal-notice__title {
   color: $color-ink;
   font-size: $font-size-large;
-  letter-spacing: -0.01em;
+  letter-spacing: $letter-spacing-tight;
 }
 
 .legal-notice__text {

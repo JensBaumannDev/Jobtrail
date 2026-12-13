@@ -18,7 +18,7 @@ import { LanguageService } from '../../services/language.service';
 import { SessionService } from '../../services/session.service';
 import { ToastService } from '../../services/toast.service';
 import { LanguageSwitch } from '../language-switch/language-switch';
-import { ThemeToggle } from '../theme-toggle/theme-toggle';
+import { Logo } from '../logo/logo';
 
 interface NavigationLink {
   path: string;
@@ -27,7 +27,7 @@ interface NavigationLink {
 
 @Component({
   selector: 'app-navigation',
-  imports: [DatePipe, RouterLink, RouterLinkActive, TranslatePipe, LanguageSwitch, ThemeToggle],
+  imports: [DatePipe, RouterLink, RouterLinkActive, TranslatePipe, LanguageSwitch, Logo],
   templateUrl: './navigation.html',
   styleUrl: './navigation.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,6 +50,7 @@ export class Navigation {
   protected readonly menuOpen = signal(false);
   protected readonly loggingOut = signal(false);
   protected readonly links: NavigationLink[] = [
+    { path: '/', labelKey: 'nav.dashboard' },
     { path: '/applications', labelKey: 'nav.applications' },
     { path: '/watchlist', labelKey: 'nav.watchlist' },
     { path: '/pdf', labelKey: 'nav.pdf' },

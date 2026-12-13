@@ -2,8 +2,6 @@
 
 Jobtrail is my personal job application tracker, built for my own job search. It runs at a subdomain of jensbaumann.com. There is no public registration: I log in with my own account, everyone else uses the guest demo.
 
-Design and feature reference: the mockup at https://claude.ai/artifact/2GCUydUMsZLWWZSBxqxw4T
-
 ## Folder layout
 
 This folder is the public git repository: `backend/`, `frontend/`, `docs/`, `README.md`, `CLAUDE.md` and `.claude/skills/`.
@@ -120,9 +118,12 @@ src/styles/
 │   └── _variables.scss
 └── base/
     ├── _buttons.scss
+    ├── _entries.scss
     ├── _fonts.scss
+    ├── _forms.scss
     ├── _global.scss
     ├── _index.scss
+    ├── _layout.scss
     ├── _reset.scss
     └── _typography.scss
 ```
@@ -146,16 +147,23 @@ src/styles/
 ## Design
 
 - Font Urbanist (400–700), self-hosted, body 500
-- Colors: ink `#171a20`, text `#393c41`, labels `#5c5e62`, second heading line `#86868b`, lines `#e5e5e5`, surface `#f4f4f4`, blue `#0071e3` / `#0062c4`, dark button `#2c2c2e`
-- Hero: black stage with glow `rgba(150, 165, 255, 0.22)` in light mode; in dark mode the page background runs through and the glow floats freely
-- Same hero height on every page; headings in two lines (ink + grey), no trailing periods
-- Radius 16 (surfaces), 10 (buttons); flat grey cards, no shadows, no hover lift
-- One blue button per group, first; secondary is the dark button
-- Status pills: grey (not applied), blue (awaiting response), yellow (intro call, further interview), green (offer), red (both rejections)
-- The status field in the application list has the pill background, ink text and the dot from the status distribution legend in front; each status has its own dot colour (`$status-chart-colors`), so statuses with the same background stay apart
+- Colors from the single `$palette` in `_variables.scss`: ink `#171a20`, text `#393c41`, labels `#5c5e62`, second heading line `#86868b`, lines `#e5e5e7`, surface `#f5f5f7`, lilac `#f3f1fb`, accent blue `#0066cc` / `#0058b0`
+- Light design only, no dark mode (ADR 0015)
+- Page head: gradient `120deg, #e8f0fb, #eceefb 50%, #f1eafb`, centered, headings in two lines (ink + grey), no trailing periods
+- Headings of surfaces and tiles are centered, with their subtitle; headings inside cards and running text stay left
+- Content sits on grey or lilac surfaces separated by 12px; a surface alone in its row runs to the screen edge without radius, tiles side by side get radius and an outer margin
+- White cards with radius 20, only on grey or colored surfaces
+- Pill buttons; primary is accent blue, never black; secondary is white with a light grey outline
+- Topbar 56px, opaque white, three columns (logo, centered links, actions), aligned to the 1200px content width; below 1000px the links move into a menu
+- Logo: gradient square `#3d6fd6` → `#8a5cd6` with three white bars of growing length
+- Demo banner in accent blue with white text
+- Dashboard at `/` is the start page: what comes next, overview, status distribution, links to the areas
+- Each page head shows its area icon (gradient tile for the dashboard, blue for applications, green for the watchlist, purple for the PDF)
+- Lists are expandable white cards (`_entries.scss`) with avatar, columns and a chevron; details and notes open inside the card, add forms open inline at the top of the list (`_forms.scss`)
+- Lists show at most 10 entries per page
+- Status pills: grey (not applied), blue (awaiting response), yellow (intro call, further interview), green (offer), red (both rejections), each with its own dot colour (`$status-chart-colors`)
 - Textareas can be resized to at most double their starting height
-- Navigation with an opaque background, no transparency or blur
-- Footer on every page with copyright, imprint and privacy links
+- Footer on every page: centered columns with headings, copyright centered below
 
 ## Git
 

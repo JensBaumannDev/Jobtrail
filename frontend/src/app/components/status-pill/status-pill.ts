@@ -15,6 +15,7 @@ export function statusModifier(status: ApplicationStatus): string {
 })
 export class StatusPill {
   readonly status = input.required<ApplicationStatus>();
+  readonly plain = input(false);
 
   protected readonly modifierClass = computed(() => `status-pill--${statusModifier(this.status())}`);
 }

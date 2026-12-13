@@ -6,6 +6,7 @@ interface SummaryStat {
   labelKey: string;
   value: number;
   unitKey: string | null;
+  highlight: boolean;
 }
 
 @Component({
@@ -21,13 +22,19 @@ export class ApplicationSummary {
   protected readonly stats = computed<SummaryStat[]>(() => {
     const summary = this.summary();
     return [
-      { labelKey: 'summary.active', value: summary.active, unitKey: null },
-      { labelKey: 'summary.responseRate', value: summary.responseRate, unitKey: 'summary.percent' },
-      { labelKey: 'summary.upcoming', value: summary.upcoming, unitKey: null },
+      { labelKey: 'summary.active', value: summary.active, unitKey: null, highlight: false },
+      {
+        labelKey: 'summary.responseRate',
+        value: summary.responseRate,
+        unitKey: 'summary.percent',
+        highlight: false,
+      },
+      { labelKey: 'summary.upcoming', value: summary.upcoming, unitKey: null, highlight: false },
       {
         labelKey: 'summary.followUpDue',
         value: summary.followUpDue,
         unitKey: this.applicationUnit(summary.followUpDue),
+        highlight: summary.followUpDue > 0,
       },
     ];
   });

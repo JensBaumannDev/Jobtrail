@@ -67,6 +67,12 @@
       "tooLong": "Das ist zu lang. Bitte kürz den Text etwas.",
       "required": "Bitte füll dieses Feld aus.",
       "invalid": "Bitte prüf dieses Feld."
+    },
+    "close": "Formular schließen",
+    "groups": {
+      "company": "Firma und Stelle",
+      "state": "Stand",
+      "more": "Weitere Angaben"
     }
   },
   "details": {
@@ -75,8 +81,9 @@
     "salary": "Gehaltsvorstellung",
     "appliedOn": "Beworben am",
     "respondedOn": "Erste Rückmeldung",
-    "empty": "Noch keine Stellenanzeige, kein Ansprechpartner und keine Gehaltsvorstellung eingetragen.",
-    "addNow": "Jetzt ergänzen"
+    "title": "Details",
+    "website": "Website",
+    "open": "Noch offen"
   },
   "notes": {
     "heading": "Notizen",
@@ -94,20 +101,19 @@
     "updated": "Notiz aktualisiert",
     "deleted": "Notiz gelöscht",
     "emptyError": "Schreib einen Titel oder etwas Text, damit die Notiz nicht leer ist.",
-    "tooLong": "Die Notiz ist zu lang. Bitte kürz sie etwas."
+    "tooLong": "Die Notiz ist zu lang. Bitte kürz sie etwas.",
+    "add": "Neue Notiz"
   },
   "applications": {
-    "eyebrow": "Bewerbungstracker",
     "title": "Jede Bewerbung im Blick",
     "subtitle": "Bis zur Festanstellung",
     "lead": "Hier siehst du, wo jede Bewerbung als Fullstack Developer gerade steht, wann du nachhaken solltest und was als Nächstes ansteht.",
     "add": "Bewerbung hinzufügen",
-    "toList": "Zur Liste",
-    "overview": "Überblick",
-    "listTitle": "Bewerbungen",
-    "listSubtitle": "Wo jede gerade steht",
+    "listTitle": "Wo jede Bewerbung gerade steht",
     "empty": "Noch keine Bewerbungen. Leg über „Bewerbung hinzufügen“ die erste an.",
-    "created": "{{company}} ist jetzt in deiner Liste"
+    "created": "{{company}} ist jetzt in deiner Liste",
+    "count": "von {{total}} Bewerbungen",
+    "pagerLabel": "Seiten der Bewerbungsliste"
   },
   "summary": {
     "active": "Aktiv",
@@ -120,7 +126,18 @@
   },
   "distribution": {
     "title": "Verteilung nach Status",
-    "total": "{{total}} Einträge, {{sent}} verschickt"
+    "total": "{{total}} Einträge, {{sent}} verschickt",
+    "rejected": {
+      "zero": "Keine Absagen",
+      "one": "1 Absage",
+      "many": "{{count}} Absagen"
+    },
+    "steps": {
+      "notApplied": "Nicht beworben",
+      "awaiting": "Warten",
+      "interview": "Im Gespräch",
+      "offer": "Zusage"
+    }
   },
   "filters": {
     "label": "Bewerbungen filtern",
@@ -129,25 +146,17 @@
     "status": "Nach Status filtern",
     "allStatuses": "Alle Status ({{count}})",
     "remoteOnly": "Nur Remote",
-    "followUpOnly": "Nachhaken fällig"
+    "followUpOnly": "Nachhaken fällig",
+    "all": "Alle"
   },
   "list": {
     "columnCompany": "Firma",
     "columnLocation": "Ort",
     "columnNext": "Nächster Schritt",
     "columnStatus": "Status",
-    "sortBy": "Nach {{column}} sortieren",
-    "sortActive": "Nach {{column}} sortieren, gerade {{direction}}",
-    "ascending": "aufsteigend",
-    "descending": "absteigend",
     "noMatches": "Keine Bewerbungen für diese Auswahl.",
-    "websiteMissing": "Website fehlt",
     "websiteMissingFor": "Website fehlt bei {{company}}, jetzt ergänzen",
-    "details": "Details",
-    "detailsFor": "Details zu {{company}}, Notizen: {{count}}",
     "locationOpen": "Ort offen",
-    "followUp": "Nachhaken",
-    "noNextStep": "Kein nächster Schritt",
     "date": {
       "overdue": "Überfällig · {{date}}",
       "today": "Heute",
@@ -160,15 +169,17 @@
     "appliedOneDay": "Beworben {{date}} · vor 1 Tag",
     "appliedDays": "Beworben {{date}} · vor {{days}} Tagen",
     "statusOf": "Status von {{company}}",
-    "editCompany": "{{company}} bearbeiten",
-    "deleteCompany": "{{company}} löschen",
     "saved": "{{company}} gespeichert",
     "statusChanged": "{{company}} steht jetzt auf „{{status}}“",
     "deleted": "{{company}} gelöscht",
     "appliedPlanned": "Bewerbung geplant für {{date}}",
-    "sortLabel": "Sortieren nach",
+    "sortLabel": "Sortieren",
     "sortDefault": "Nächste Schritte zuerst",
-    "sortOption": "{{column}}, {{direction}}"
+    "sortNewest": "Neueste Bewerbung zuerst",
+    "sortOldest": "Älteste Bewerbung zuerst",
+    "sortCompany": "Firma, A bis Z",
+    "sortStatus": "Status",
+    "followUpDue": "Nachhaken fällig"
   },
   "nav": {
     "skipToContent": "Zum Inhalt springen",
@@ -180,22 +191,23 @@
     "logout": "Abmelden",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
-    "guestNotice": "Demo-Modus: Deine Daten werden um {{time}} Uhr gelöscht. Bitte gib keine echten persönlichen Daten ein.",
-    "logoutFailed": "Abmelden hat nicht geklappt. Bitte versuch es noch einmal."
+    "guestLabel": "Demo-Modus:",
+    "guestNotice": "Deine Daten werden um {{time}} Uhr gelöscht. Bitte gib keine echten persönlichen Daten ein.",
+    "logoutFailed": "Abmelden hat nicht geklappt. Bitte versuch es noch einmal.",
+    "dashboard": "Dashboard"
   },
   "footer": {
-    "label": "Rechtliches",
+    "label": "Fußzeile",
+    "areas": "Bereiche",
+    "account": "Konto",
+    "about": "Über Jobtrail",
     "imprint": "Impressum",
     "privacy": "Datenschutz"
-  },
-  "theme": {
-    "darkMode": "Dunkles Design"
   },
   "language": {
     "switchTo": "Sprache wechseln zu {{language}}"
   },
   "login": {
-    "eyebrow": "Willkommen",
     "title": "Jobtrail",
     "subtitle": "Der Bewerbungsmanager",
     "accountTitle": "Login",
@@ -212,13 +224,14 @@
     "genericError": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
     "demoBusyError": "Die Demo ist gerade ausgelastet. Bitte versuch es später noch einmal.",
     "sessionExpired": "Deine Sitzung ist abgelaufen. Bitte melde dich neu an.",
-    "guestRateLimitError": "Zu viele Gast-Anmeldungen aus deinem Netzwerk. Bitte versuch es in einer Stunde noch einmal."
+    "guestRateLimitError": "Zu viele Gast-Anmeldungen aus deinem Netzwerk. Bitte versuch es in einer Stunde noch einmal.",
+    "lead": "Alle Bewerbungen, Termine und Notizen an einem Ort, damit keine Rückmeldung untergeht."
   },
   "notFound": {
-    "eyebrow": "Fehler 404",
     "title": "Seite nicht gefunden",
     "subtitle": "Diese Adresse gibt es hier nicht",
-    "back": "Zur Übersicht"
+    "back": "Zur Übersicht",
+    "lead": "Der Link ist veraltet oder vertippt. Von der Übersicht aus findest du alles wieder."
   },
   "legal": {
     "title": "Impressum",
@@ -239,7 +252,7 @@
   },
   "privacy": {
     "title": "Datenschutzerklärung",
-    "date": "Stand: November 2026",
+    "date": "Stand: Dezember 2026",
     "overview": {
       "title": "1. Datenschutz auf einen Blick",
       "text1": "Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit deinen personenbezogenen Daten passiert, wenn du Jobtrail nutzt. Personenbezogene Daten sind alle Daten, mit denen du persönlich identifiziert werden kannst. Jobtrail nutzt keine Werbedienste, kein Tracking und erstellt keine Nutzerprofile."
@@ -276,8 +289,8 @@
     },
     "localStorage": {
       "title": "7. Speicherung auf deinem Gerät",
-      "text1": "Deine Auswahl für das helle oder dunkle Design und für die Sprache wird im lokalen Speicher deines Browsers (localStorage) gespeichert, damit sie beim nächsten Besuch erhalten bleibt.",
-      "text2": "Diese Einstellungen bleiben auf deinem Gerät und werden nicht an den Server übertragen. Du kannst sie jederzeit über die Einstellungen deines Browsers löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG."
+      "text1": "Deine Auswahl für die Sprache wird im lokalen Speicher deines Browsers (localStorage) gespeichert, damit sie beim nächsten Besuch erhalten bleibt.",
+      "text2": "Diese Einstellung bleibt auf deinem Gerät und wird nicht an den Server übertragen. Du kannst sie jederzeit über die Einstellungen deines Browsers löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG."
     },
     "rights": {
       "title": "8. Deine Rechte",
@@ -294,27 +307,31 @@
     }
   },
   "watchlist": {
-    "eyebrow": "Merkliste",
     "title": "Firmen im Blick",
     "subtitle": "Bevor du dich bewirbst",
-    "sectionLabel": "Gemerkte Firmen",
     "loading": "Deine Merkliste wird geladen …",
     "searchPlaceholder": "Firma, Ort oder Notiz suchen",
     "searchLabel": "Merkliste durchsuchen",
     "filterLabel": "Merkliste filtern",
     "allCompanies": "Alle Firmen",
-    "empty": "Noch keine Firmen gemerkt. Trag die erste im Formular ein.",
+    "empty": "Noch keine Firmen gemerkt. Über „Firma merken“ trägst du die erste ein.",
     "noMatches": "Keine Firmen für diese Auswahl.",
     "careersPage": "Karriereseite",
     "convert": "Bewerbung anlegen",
-    "editLabel": "{{company}} bearbeiten",
-    "removeLabel": "{{company}} entfernen",
     "removed": "{{company}} entfernt",
     "converted": "{{company}} steht jetzt in deinen Bewerbungen",
     "convertFailed": "Die Bewerbung für {{company}} konnte nicht angelegt werden. Bitte versuch es noch einmal.",
     "convertedHint": "{{company}} steht jetzt in deinen Bewerbungen.",
     "toApplications": "Zu den Bewerbungen",
-    "listHeading": "Deine gemerkten Firmen"
+    "listHeading": "Deine gemerkten Firmen",
+    "lead": "Merk dir Firmen, die dich interessieren, und mach aus einem Eintrag mit einem Klick eine Bewerbung.",
+    "noNote": "Keine Notiz",
+    "noNoteFor": "Noch keine Notiz zu {{company}}.",
+    "editNote": "Notiz bearbeiten",
+    "addNote": "Notiz hinzufügen",
+    "countOne": "Firma gemerkt",
+    "countMany": "Firmen gemerkt",
+    "pagerLabel": "Seiten der Merkliste"
   },
   "watchForm": {
     "createTitle": "Firma merken",
@@ -324,13 +341,11 @@
     "websitePlaceholder": "z. B. firma.de",
     "careersUrl": "Karriereseite",
     "careersUrlPlaceholder": "z. B. firma.de/jobs",
-    "optional": "(optional)",
     "location": "Ort",
     "locationPlaceholder": "z. B. Hamburg",
     "plan": "Vorhaben",
     "note": "Notiz",
     "notePlaceholder": "Was willst du dir zu der Firma merken?",
-    "create": "Firma merken",
     "saveChanges": "Änderungen speichern",
     "created": "{{company}} gemerkt",
     "updated": "{{company}} aktualisiert",
@@ -342,14 +357,17 @@
       "tooLong": "Der Text ist zu lang.",
       "required": "Bitte füll dieses Feld aus.",
       "checkField": "Bitte prüf dieses Feld."
-    }
+    },
+    "groupCompany": "Firma",
+    "planQuestion": "Was hast du vor?",
+    "save": "Firma speichern"
   },
   "pdf": {
-    "eyebrow": "PDF erstellen",
     "title": "Deine Übersicht",
     "subtitle": "als PDF",
     "sectionLabel": "PDF zusammenstellen",
-    "loading": "Deine Bewerbungen werden geladen …"
+    "loading": "Deine Bewerbungen werden geladen …",
+    "lead": "Stell zusammen, was in die Übersicht soll. Die Vorschau zeigt genau das, was später im PDF steht."
   },
   "pdfOptions": {
     "settingsToggle": "Einstellungen anpassen",
@@ -405,5 +423,58 @@
   },
   "connection": {
     "offline": "Keine Internetverbindung. Deine Daten können gerade nicht geladen oder gespeichert werden."
+  },
+  "pager": {
+    "range": "{{from}}–{{to}} von {{total}}",
+    "previous": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "page": "Seite {{page}}"
+  },
+  "stageParts": {
+    "intro_call_scheduled": "Kennenlernen",
+    "further_interview": "weitere Runde",
+    "rejected_after_application": "nach Bewerbung",
+    "rejected_after_interview": "nach Gespräch"
+  },
+  "dashboard": {
+    "title": "Dein Stand heute",
+    "leadUpcoming": {
+      "zero": "Keine Termine in den nächsten sieben Tagen.",
+      "one": "Ein Termin in den nächsten sieben Tagen.",
+      "many": "{{count}} Termine in den nächsten sieben Tagen."
+    },
+    "leadFollowUp": {
+      "zero": "Gerade wartet keine Bewerbung darauf, dass du nachhakst.",
+      "one": "Eine Bewerbung wartet darauf, dass du nachhakst.",
+      "many": "{{count}} Bewerbungen warten darauf, dass du nachhakst."
+    },
+    "upcomingTitle": "Was als Nächstes ansteht",
+    "followUpDue": "Nachhaken fällig",
+    "followUpText": "Nachhaken",
+    "nothingUpcoming": "Gerade steht nichts an. Neue Termine trägst du bei einer Bewerbung als nächsten Schritt ein.",
+    "overviewTitle": "Überblick",
+    "overviewText": "Alle Bewerbungen zusammengerechnet",
+    "areasTitle": "Weiter zu",
+    "applicationsText": "Alle Bewerbungen mit Status, nächstem Schritt und Notizen.",
+    "applicationsCount": {
+      "zero": "Noch keine Einträge",
+      "one": "1 Eintrag",
+      "many": "{{count}} Einträge"
+    },
+    "watchlistText": "Firmen, bei denen du dich noch bewerben willst.",
+    "watchlistCount": {
+      "zero": "Noch keine Firmen gemerkt",
+      "one": "1 Firma, {{planned}} davon geplant",
+      "many": "{{count}} Firmen, {{planned}} davon geplant"
+    },
+    "pdfText": "Deine Übersicht als PDF zum Ausdrucken oder Weitergeben.",
+    "pdfCount": {
+      "zero": "Noch keine Bewerbungen",
+      "one": "1 Bewerbung bereit",
+      "many": "{{count}} Bewerbungen bereit"
+    },
+    "toList": "Zur Liste",
+    "toWatchlist": "Zur Merkliste",
+    "toPdf": "PDF zusammenstellen"
   }
 }

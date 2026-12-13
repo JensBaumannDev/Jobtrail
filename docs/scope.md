@@ -16,11 +16,12 @@ What version 1 does, and what I'm leaving out for now.
 - Fields: company, website (required), role, location, work mode (remote, hybrid, on site), status, date applied, next step, appointment date, job ad link, contact person, salary expectation
 - Seven statuses: not applied, awaiting response, intro call scheduled, further interview, offer, rejected after application, rejected after interview
 - Date applied and date of first response are set automatically when the status changes
-- Summary: active applications, response rate, appointments in the next 7 days, follow-ups due (no response after 14 days)
-- Applications by status
+- Dashboard as start page with the next steps and the summary: active applications, response rate, appointments in the next 7 days, follow-ups due (no response after 14 days)
+- Applications by status, shown as the way from "not applied" to "offer" with rejections apart
 - Search, status filter, "remote only", "follow-up due"
-- Sort by company, location, next appointment and status
-- Details panel with facts and notes
+- Sort by company, location, next appointment, status and date applied
+- Lists as expandable cards with facts and notes inside, at most 10 entries per page
+- Add forms open at the top of the list
 
 ### Notes
 
@@ -40,7 +41,7 @@ What version 1 does, and what I'm leaving out for now.
 
 - Undo for every delete
 - German and English
-- Light and dark mode
+- One light design, no dark mode (ADR 0015)
 - Installable as a PWA
 - Responsive down to 320 px, WCAG AA
 

@@ -1,0 +1,12 @@
+@use 'src/styles/abstracts' as *;
+
+:host(.area-icon--small) {
+  width: $area-size-small;
+  height: $area-size-small;
+  border-radius: $radius-stat;
+
+  .area-icon__svg {
+    width: $area-icon-size-small;
+    height: $area-icon-size-small;
+  }
+}

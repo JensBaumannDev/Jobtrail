@@ -1,0 +1,273 @@
+@use 'src/styles/abstracts' as *;
+
+.form-panel {
+  margin-bottom: $space-xl;
+  padding: $space-xl $space-xl $space-lg;
+  border-radius: $radius-card;
+  background: $color-card;
+  box-shadow: $shadow-lift;
+  scroll-margin-top: calc(#{$nav-height} + #{$space-lg});
+}
+
+.form-panel--inline {
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.form-panel__head {
+  @include flex(row, nowrap, space-between, center);
+  gap: $space-sm;
+  padding-bottom: $space-md;
+  border-bottom: 1px solid $color-line-soft;
+}
+
+.form-panel__title {
+  margin: 0;
+  color: $color-ink;
+  font-size: $font-size-form-title;
+}
+
+.form-panel__close {
+  @include flex(row, nowrap, center, center);
+  width: $button-height-small;
+  height: $button-height-small;
+  flex: none;
+  border: 0;
+  border-radius: $radius-pill;
+  background: $color-on-card;
+  color: $color-ink;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-blue;
+    color: $color-white;
+  }
+}
+
+.form-panel__group {
+  min-width: 0;
+  margin: 0;
+  padding: $space-lg 0;
+  border: 0;
+  border-bottom: 1px solid $color-line-soft;
+}
+
+.form-panel__legend {
+  float: left;
+  width: 100%;
+  margin-bottom: $space-md;
+  padding: 0;
+  color: $color-ink;
+  font-size: $font-size-medium;
+  font-weight: $font-weight-bold;
+}
+
+.form-panel__grid {
+  display: grid;
+  clear: both;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: $space-md $space-lg;
+}
+
+.form-panel__foot {
+  @include flex(row, wrap, flex-end, center);
+  gap: $space-xs;
+  padding-top: $space-lg;
+}
+
+.form-panel__error {
+  flex-basis: 100%;
+  margin: 0;
+  color: $color-error;
+  font-weight: $font-weight-semibold;
+  text-align: right;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: $space-tight;
+  min-width: 0;
+}
+
+.field--wide {
+  grid-column: span 2;
+}
+
+.field__label {
+  color: $color-ink;
+  font-weight: $font-weight-semibold;
+}
+
+.field__hint {
+  color: $color-label;
+  font-weight: $font-weight-medium;
+}
+
+.field__control {
+  width: 100%;
+  min-height: $field-height;
+  padding: $space-snug $space-md;
+  border: 1px solid $color-field-line;
+  border-radius: $radius-field;
+  background: $color-field;
+  color: $color-ink;
+  font: inherit;
+  transition: border-color $duration-fast;
+
+  &:hover {
+    border-color: $color-field-line-hover;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $color-error;
+  }
+}
+
+.field__control--select {
+  @include styled-select-field($space-md);
+}
+
+.field__control--textarea {
+  min-height: $textarea-height;
+  max-height: $textarea-max-height;
+  resize: vertical;
+}
+
+.field__error {
+  margin: 0;
+  color: $color-error;
+  font-weight: $font-weight-semibold;
+}
+
+.segmented {
+  @include flex(row, nowrap, flex-start, stretch);
+  min-width: 0;
+  margin: 0;
+  padding: $space-2xs;
+  border: 0;
+  border-radius: $radius-pill;
+  background: $color-on-card;
+}
+
+.segmented__option {
+  @include flex(row, nowrap, center, center);
+  flex: 1;
+  position: relative;
+  min-height: $segment-height;
+  padding: 0 $space-sm;
+  border-radius: $radius-pill;
+  font-weight: $font-weight-semibold;
+  text-align: center;
+  cursor: pointer;
+
+  &:has(:checked) {
+    background: $color-blue;
+    color: $color-white;
+  }
+
+  &:has(:focus-visible) {
+    @include focus-ring;
+  }
+}
+
+.segmented__input {
+  @include visually-hidden;
+}
+
+.check {
+  @include flex(row, nowrap, flex-start, center);
+  gap: $space-sm;
+  min-height: $control-size;
+  color: $color-ink;
+  cursor: pointer;
+}
+
+.check__input {
+  display: grid;
+  place-items: center;
+  width: $check-size;
+  height: $check-size;
+  flex: none;
+  margin: 0;
+  border: 2px solid $color-field-line;
+  border-radius: $radius-pill;
+  background: $color-card;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color $duration-fast,
+    border-color $duration-fast;
+
+  &:hover {
+    border-color: $color-blue;
+  }
+
+  &:checked {
+    border-color: $color-blue;
+    background: $color-blue check-icon($color-white) no-repeat center / $check-mark-size;
+  }
+
+  &:focus-visible {
+    @include focus-ring($offset: 2px);
+  }
+}
+
+.text-button {
+  @include flex(row, nowrap, flex-start, center);
+  gap: $space-tight;
+  min-height: $round-size;
+  padding: 0 $space-2xs;
+  border: 0;
+  background: none;
+  color: $color-link;
+  font: inherit;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: $underline-offset;
+  }
+}
+
+.text-button__icon {
+  width: $icon-size-medium;
+  height: $icon-size-medium;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: $icon-stroke-width;
+  stroke-linecap: round;
+}
+
+/* #region RESPONSIVE */
+@include medium {
+  .form-panel__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include narrow {
+  .form-panel {
+    padding: $space-lg $space-md;
+  }
+
+  .form-panel__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field--wide {
+    grid-column: auto;
+  }
+
+  .form-panel__foot .button {
+    flex: 1;
+  }
+}
+/* #endregion */

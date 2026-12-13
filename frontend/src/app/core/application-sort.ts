@@ -1,7 +1,7 @@
 import { APPLICATION_STATUSES, Application } from '../models/application.model';
 import { isFollowUpDue, upcomingDate } from './application-stats';
 
-export type SortKey = 'company' | 'location' | 'next' | 'status';
+export type SortKey = 'company' | 'location' | 'next' | 'status' | 'applied';
 export type SortDirection = 'ascending' | 'descending';
 
 export interface SortState {
@@ -20,14 +20,12 @@ const COMPARATORS: Record<SortKey, Comparator> = {
   location: (first, second) => compareText(first.location, second.location),
   next: compareNextStep,
   status: compareStatus,
+  applied: (first, second) => (first.applied_on ?? '').localeCompare(second.applied_on ?? ''),
 };
 
-export function toggleSort(state: SortState, key: SortKey): SortState {
-  if (state.key !== key) {
-    return { key, direction: 'ascending' };
-  }
-  return { key, direction: state.direction === 'ascending' ? 'descending' : 'ascending' };
-}
+const IS_MISSING: Partial<Record<SortKey, (application: Application) => boolean>> = {
+  applied: (application) => !application.applied_on,
+};
 
 export function sortApplications(
   applications: readonly Application[],
@@ -37,8 +35,12 @@ export function sortApplications(
   const fallback = defaultOrder(today);
   const sign = sort.direction === 'ascending' ? 1 : -1;
   const chosen = sort.key ? COMPARATORS[sort.key] : null;
+  const missing = sort.key ? IS_MISSING[sort.key] : undefined;
   return [...applications].sort(
-    (first, second) => (chosen ? chosen(first, second) * sign : 0) || fallback(first, second),
+    (first, second) =>
+      (missing ? Number(missing(first)) - Number(missing(second)) : 0) ||
+      (chosen ? chosen(first, second) * sign : 0) ||
+      fallback(first, second),
   );
 }
 

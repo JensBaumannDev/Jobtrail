@@ -21,7 +21,7 @@ description: Use when creating or substantially changing an Angular component, p
    - visible focus state
    - contrast WCAG AA, min. 16px text
    - motion behind `prefers-reduced-motion`
-6. **Compare with the mockup** for layout and behaviour.
+6. **Compare with the Design section** in `CLAUDE.md` for layout and behaviour.
 7. **Test**: go through the checklist below, write down every case that applies, write the spec next to the component and run only that spec. Do not run the full test suite here. Skip a case only when it really can't happen for this component, and say why in the handover.
 
 ## Test checklist
@@ -77,7 +77,7 @@ Use `HttpTestingController`:
 - summary figures with no applications, only `not_applied`, only rejections, and a mix
 - date edges with a fixed today: appointment today, in exactly 7 days, in 8 days, yesterday; follow-up due at 13, 14 and 15 days without a response
 
-### Language and theme
+### Language
 
 - texts come from the translation keys; switching between DE and EN changes them; dates and numbers are formatted for the active language
 - every new key exists in both `de.json` and `en.json` (key sets are equal)
