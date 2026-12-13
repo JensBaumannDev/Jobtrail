@@ -21,7 +21,7 @@
       "installMode": "lazy",
       "updateMode": "prefetch",
       "resources": {
-        "files": ["/icons/*.png", "/icons/*.svg"]
+        "files": ["/icons/*.png", "/icons/*.svg", "/favicon.ico", "/apple-touch-icon.png"]
       }
     }
   ],
