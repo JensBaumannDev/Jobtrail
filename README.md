@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" width="100%" alt="Jobtrail. Made for my own job search. Applications, appointments and notes in one place, with response rate and reminders to follow up.">
+  <img src=".github/assets/header.svg" width="100%" alt="Jobtrail. Made for my own job search. Applications, appointments and notes in one place, with response rate and reminders to follow up.">
 </p>
 
 <p align="center">
