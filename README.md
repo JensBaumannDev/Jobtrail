@@ -1,9 +1,9 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" width="100%" alt="Jobtrail. Job application tracker. Applications, interviews and notes in one place.">
+  <img src=".github/assets/banner.svg" width="100%" alt="Jobtrail. Made for my own job search. Applications, appointments and notes in one place, with response rate and reminders to follow up.">
 </p>
 
 <p align="center">
-  <a href="https://jobtrail.jensbaumann.com/"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/link-live.svg" alt="Live demo: jobtrail.jensbaumann.com"></a>
+  <a href="https://jobtrail.jensbaumann.com/"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/btn-live.webp" height="46" alt="Jobtrail live demo"></a>
 </p>
 
 ---
@@ -54,17 +54,7 @@ The project has its own frontend and backend: an **Angular** app that can be ins
 
 ## Tech Stack
 
-**Frontend**
-
-<img src=".github/assets/frontend.svg" alt="Angular, TypeScript, SCSS">
-
-**Backend**
-
-<img src=".github/assets/backend.svg" alt="Python, Django, Django REST, PostgreSQL">
-
-**Tools**
-
-<img src=".github/assets/tools.svg" alt="Docker, Nginx, Linux, Git">
+<img src=".github/assets/stack.svg" width="100%" alt="Backend: Python, Django, Django REST, PostgreSQL. Frontend: Angular, TypeScript, SCSS. Ops and tools: Docker, Nginx, Linux, Git.">
 
 * **Frontend:** Angular 21 (standalone components, signals, OnPush, lazy-loaded routes), TypeScript, SCSS with BEM, ngx-translate, Angular service worker
 * **Backend:** Python 3.14, Django 6.1, Django REST Framework 3.18
@@ -207,13 +197,11 @@ No license, all rights reserved. You can read the code, but not reuse or host it
 
 ---
 
-<div align="center">
+<a href="mailto:info@jensbaumann.com"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/contact.webp" width="100%" alt="Got a job, a project or just an idea? I'd love to hear from you."></a>
 
-**Got a job, a project or just an idea? I'd love to hear from you.**
-
-<a href="https://jensbaumann.com/"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/contact-portfolio.svg" alt="Portfolio: jensbaumann.com"></a>
-<a href="https://www.linkedin.com/in/jens-baumann-7a6866315/"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/contact-linkedin.svg" alt="LinkedIn"></a>
-<a href="https://www.malt.de/profile/jensbaumann"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/contact-malt.svg" alt="Malt"></a>
-<a href="mailto:info@jensbaumann.com"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/contact-email.svg" alt="Email: info@jensbaumann.com"></a>
-
-</div>
+<p align="center">
+  <a href="https://jensbaumann.com/"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/btn-portfolio.webp" height="46" alt="Portfolio: jensbaumann.com"></a>
+  <a href="https://www.linkedin.com/in/jens-baumann-7a6866315/"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/btn-linkedin.webp" height="46" alt="LinkedIn"></a>
+  <a href="https://www.malt.de/profile/jensbaumann"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/btn-malt.webp" height="46" alt="Malt"></a>
+  <a href="mailto:info@jensbaumann.com"><img src="https://raw.githubusercontent.com/JensBaumannDev/JensBaumannDev/main/assets/btn-email.webp" height="46" alt="Email: info@jensbaumann.com"></a>
+</p>
